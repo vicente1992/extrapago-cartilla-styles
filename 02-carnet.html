@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartilla · Estilo 2 · Carnet de sellos</title>
+<style>
+  :root {
+    --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-300:#d0d5dd; --gray-400:#98a2b3;
+    --gray-500:#667085; --gray-600:#475467; --gray-700:#344054; --gray-900:#101828;
+    --brand-50:#ecf3ff; --brand-100:#dde9ff; --brand-200:#c2d6ff; --brand-500:#465fff;
+    --brand-600:#3641f5; --brand-700:#2a31d8; --brand-950:#161950;
+    --success-50:#ecfdf3; --success-600:#039855; --success-700:#027a48;
+    --error-50:#fef3f2; --error-600:#d92d20; --error-700:#b42318;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:40px; width:1200px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  header { margin-bottom:28px; max-width:760px; }
+  header .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--brand-700); background:var(--brand-50); border-radius:9999px; padding:4px 12px; margin-bottom:12px; }
+  h1 { font-size:30px; line-height:38px; margin:0 0 8px; }
+  header p { font-size:14px; line-height:20px; color:var(--gray-500); margin:0; }
+  .board { display:grid; grid-template-columns:500px 1fr; gap:40px; align-items:start; }
+
+  .cartilla { width:500px; border-radius:20px; overflow:hidden; background:#fff; box-shadow:0 20px 24px -4px rgba(16,24,40,.08), 0 8px 8px -4px rgba(16,24,40,.03); }
+
+  .band { background:var(--brand-500); color:#fff; padding:22px 24px 24px; }
+  .band .top { display:flex; justify-content:space-between; align-items:center; font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:.85; }
+  .band h2 { font-size:22px; line-height:28px; font-weight:700; margin:12px 0 2px; letter-spacing:-.01em; }
+  .band .sub { font-size:13px; opacity:.85; }
+  .band .amount { margin-top:18px; display:flex; align-items:baseline; gap:10px; }
+  .band .amount b { font-size:36px; line-height:40px; font-weight:700; letter-spacing:-.02em; }
+  .band .amount span { font-size:12px; opacity:.8; }
+
+  .meta { display:grid; grid-template-columns:1fr 1fr; gap:14px 20px; padding:18px 24px; background:var(--brand-50); }
+  .meta div { display:grid; gap:2px; }
+  .meta dt { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--brand-700); }
+  .meta dd { margin:0; font-size:14px; font-weight:600; color:var(--brand-950); }
+
+  .stamps { padding:22px 24px 10px; display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; }
+  .stamp { aspect-ratio:1; border-radius:9999px; border:1.5px dashed var(--brand-200); display:grid; place-items:center; position:relative; font-size:13px; font-weight:600; color:var(--brand-500); background:#fff; }
+  .stamp.paid { border:0; background:var(--success-50); color:var(--success-700); }
+  .stamp.paid::after { content:"✓"; font-size:16px; font-weight:700; color:var(--success-600); }
+  .stamp.paid span { display:none; }
+  .stamp.paid { box-shadow:inset 0 0 0 2px var(--success-600); }
+
+  .foot { display:grid; grid-template-columns:1.2fr 1fr 1fr; border-top:1px solid var(--gray-200); margin-top:14px; }
+  .foot div { padding:16px 22px; }
+  .foot div + div { border-left:1px solid var(--gray-200); }
+  .foot dt { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--gray-500); margin-bottom:4px; }
+  .foot dd { margin:0; font-size:18px; font-weight:700; letter-spacing:-.01em; }
+  .foot .saldo dd { color:var(--brand-700); }
+  .foot .late { background:var(--error-50); }
+  .foot .late dd { color:var(--error-700); }
+
+  .side h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 10px; }
+  .side .block { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .side ul { margin:0; padding-left:18px; font-size:14px; line-height:22px; color:var(--gray-700); }
+  .side li + li { margin-top:4px; }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--gray-500); font-family:ui-monospace, Menlo, monospace; }
+  .sw i { width:18px; height:18px; border-radius:4px; border:1px solid rgba(16,24,40,.1); display:block; }
+  .thumbblock { display:flex; align-items:flex-start; gap:24px; }
+  .real { width:250px; }
+  .realscale { width:250px; overflow:hidden; }
+  .cap { font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .frame { width:120px; border-radius:12px; background:#e5ddd5; padding:10px; }
+  .mini { width:100px; border-radius:4px; overflow:hidden; box-shadow:0 1px 3px rgba(16,24,40,.2); }
+  .mini .h { background:var(--brand-500); padding:4px; }
+  .mini .h b { display:block; width:70%; height:3px; background:rgba(255,255,255,.9); border-radius:2px; }
+  .mini .h i { display:block; width:40%; height:2px; background:rgba(255,255,255,.6); border-radius:2px; margin-top:2px; }
+  .mini .g { background:#fff; padding:3px; display:grid; grid-template-columns:repeat(5,1fr); gap:2px; }
+  .mini .g i { display:block; aspect-ratio:1; border-radius:9999px; border:1px solid var(--brand-200); }
+  .mini .g i.p { background:var(--success-600); border-color:var(--success-600); }
+</style>
+</head>
+<body>
+  <header>
+    <span class="tag">Estilo 2 de 5</span>
+    <h1>Carnet de sellos</h1>
+    <p>Cada cuota es un sello circular. Pagar deja marca visible y acumulativa, como la libreta de la bodega: el avance se siente propio, no una tabla de datos.</p>
+  </header>
+
+  <div class="board">
+    <section aria-label="Cartilla estilo carnet de sellos">
+      <div class="cartilla">
+        <div class="band">
+          <div class="top"><b>Extrapagos</b><span>Cartilla de pago</span></div>
+          <h2>Rosa Quispe Mamani</h2>
+          <div class="sub">12 marzo 2026 · vence 11 abril 2026</div>
+          <div class="amount"><b>S/ 1,500.00</b><span>30 cuotas de S/ 50.00</span></div>
+        </div>
+        <dl class="meta">
+          <div><dt>Monto</dt><dd>S/ 1,500.00</dd></div>
+          <div><dt>Cuota</dt><dd>S/ 50.00</dd></div>
+          <div><dt>Inicio</dt><dd>12 marzo 2026</dd></div>
+          <div><dt>Vence</dt><dd>11 abril 2026</dd></div>
+        </dl>
+        <div class="stamps" id="stamps" data-total="30" data-paid="7" aria-label="30 cuotas, 7 pagadas"></div>
+        <dl class="foot">
+          <div class="saldo"><dt>Saldo</dt><dd>S/ 1,150.00</dd></div>
+          <div><dt>Cuotas</dt><dd>7 / 30</dd></div>
+          <div class="late"><dt>Atrasadas</dt><dd>2</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="block">
+        <h2>Qué gana</h2>
+        <ul>
+          <li>El avance se ve como una colección que se completa, no como un reporte.</li>
+          <li>Los sellos son grandes: legibles aun en la vista previa de WhatsApp.</li>
+          <li>El color del encabezado puede ser el color de la agencia o del socio.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Qué cuesta</h2>
+        <ul>
+          <li>30 círculos gastan altura: la cartilla queda más alta y alarga el chat.</li>
+          <li>Con 60 cuotas la retícula se vuelve densa y hay que reducir el círculo.</li>
+          <li>Al imprimir en blanco y negro los sellos pagados dependen del ✓, no del color.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Tokens</h2>
+        <div class="swatches">
+          <span class="sw"><i style="background:#465fff"></i>brand-500</span>
+          <span class="sw"><i style="background:#ecf3ff"></i>brand-50</span>
+          <span class="sw"><i style="background:#039855"></i>success-600</span>
+          <span class="sw"><i style="background:#ecfdf3"></i>success-50</span>
+          <span class="sw"><i style="background:#b42318"></i>error-700</span>
+        </div>
+      </div>
+      <div class="block thumbblock">
+        <div class="real">
+          <div class="cap">Tamaño real · 250 px</div>
+          <div class="realscale" data-scale="0.5" style="width:250px"></div>
+        </div>
+        <div>
+          <div class="cap">Vista en WhatsApp</div>
+          <div class="frame">
+            <div class="realscale" data-scale="0.2" style="width:100px;border-radius:4px;box-shadow:0 1px 3px rgba(16,24,40,.2)"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const host = document.getElementById('stamps');
+      const total = Number(host.dataset.total);
+      const paid = Number(host.dataset.paid);
+      for (let index = 1; index <= total; index += 1) {
+        const stamp = document.createElement('div');
+        stamp.className = index <= paid ? 'stamp paid' : 'stamp';
+        const label = document.createElement('span');
+        label.textContent = String(index);
+        stamp.appendChild(label);
+        host.appendChild(stamp);
+      }
+
+      const src = document.querySelector('.cartilla');
+      document.querySelectorAll('.realscale').forEach(function (host) {
+        const scale = Number(host.dataset.scale);
+        const clone = src.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
+        clone.style.transformOrigin = 'top left';
+        clone.style.transform = 'scale(' + scale + ')';
+        host.appendChild(clone);
+        host.style.height = clone.getBoundingClientRect().height + 'px';
+      });
+    })();
+  </script>
+</body>
+</html>

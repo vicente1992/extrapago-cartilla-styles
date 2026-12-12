@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartilla · Estilo 3 · Banca nocturna</title>
+<style>
+  :root {
+    --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-400:#98a2b3; --gray-500:#667085;
+    --gray-700:#344054; --gray-900:#101828;
+    --ink:#0c111d; --ink-2:#1d2939; --ink-3:#344054;
+    --mint:#12b76a; --mint-soft:#32d583; --amber:#fdb022; --rose:#f97066;
+    --brand-500:#465fff;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px; width:1200px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  header { margin-bottom:28px; max-width:760px; }
+  header .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#0b4a6f; background:#e0f2fe; border-radius:9999px; padding:4px 12px; margin-bottom:12px; }
+  h1 { font-size:30px; line-height:38px; margin:0 0 8px; }
+  header p { font-size:14px; line-height:20px; color:var(--gray-500); margin:0; }
+  .board { display:grid; grid-template-columns:500px 1fr; gap:40px; align-items:start; }
+
+  .cartilla {
+    width:500px; background:linear-gradient(160deg, #161950 0%, var(--ink) 46%, #0a0d16 100%);
+    color:#f9fafb; border-radius:18px; padding:26px 26px 22px; position:relative; overflow:hidden;
+    box-shadow:0 20px 24px -4px rgba(16,24,40,.28), 0 8px 8px -4px rgba(16,24,40,.2);
+  }
+  .cartilla::before {
+    content:""; position:absolute; inset:-40% -30% auto auto; width:340px; height:340px; border-radius:9999px;
+    background:radial-gradient(circle, rgba(70,95,255,.34), transparent 62%);
+  }
+  .top { position:relative; display:flex; justify-content:space-between; align-items:center; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:#98a2b3; }
+  .top b { color:#f9fafb; letter-spacing:.22em; font-size:11px; }
+  .person { position:relative; margin-top:20px; font-size:20px; line-height:26px; font-weight:600; letter-spacing:-.01em; }
+  .person span { display:block; font-size:12px; font-weight:400; color:#98a2b3; margin-top:3px; letter-spacing:0; }
+
+  .hero { position:relative; margin-top:22px; }
+  .hero .label { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#98a2b3; }
+  .hero .value { font-size:52px; line-height:56px; font-weight:700; letter-spacing:-.03em; margin-top:4px; }
+  .hero .value small { font-size:20px; font-weight:500; color:#98a2b3; letter-spacing:0; }
+
+  .progress { position:relative; margin-top:18px; }
+  .track { height:6px; border-radius:9999px; background:rgba(255,255,255,.14); overflow:hidden; }
+  .fill { height:100%; width:23%; border-radius:9999px; background:linear-gradient(90deg, var(--brand-500), var(--mint-soft)); }
+  .progress .legend { display:flex; justify-content:space-between; margin-top:8px; font-size:11px; color:#98a2b3; }
+  .progress .legend b { color:#f9fafb; font-weight:600; }
+
+  .dots { position:relative; display:flex; flex-wrap:wrap; gap:5px; margin-top:16px; }
+  .dots i { width:10px; height:10px; border-radius:2px; background:rgba(255,255,255,.16); display:block; }
+  .dots i.p { background:var(--mint); }
+  .dots i.n { background:rgba(255,255,255,.14); }
+
+  .grid2 { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:20px; background:rgba(255,255,255,.1); border-radius:12px; overflow:hidden; }
+  .grid2 div { background:rgba(255,255,255,.04); padding:12px 14px; }
+  .grid2 dt { font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:#98a2b3; margin:0 0 3px; }
+  .grid2 dd { margin:0; font-family:var(--mono); font-size:13px; color:#e4e7ec; }
+
+  .status { position:relative; margin-top:18px; display:flex; align-items:center; justify-content:space-between; }
+  .status .chip { display:inline-flex; align-items:center; gap:6px; border-radius:9999px; padding:5px 12px; font-size:11px; font-weight:600; background:rgba(249,112,102,.16); color:var(--rose); }
+  .status .chip i { width:6px; height:6px; border-radius:9999px; background:currentColor; display:block; }
+  .status .count { font-size:11px; color:#98a2b3; }
+  .status .count b { color:#f9fafb; }
+
+  .side h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 10px; }
+  .side .block { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .side ul { margin:0; padding-left:18px; font-size:14px; line-height:22px; color:var(--gray-700); }
+  .side li + li { margin-top:4px; }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--gray-500); font-family:var(--mono); }
+  .sw i { width:18px; height:18px; border-radius:4px; border:1px solid rgba(16,24,40,.1); display:block; }
+  .thumbblock { display:flex; align-items:flex-start; gap:24px; }
+  .real { width:250px; }
+  .realscale { width:250px; overflow:hidden; }
+  .cap { font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .frame { width:120px; border-radius:12px; background:#e5ddd5; padding:10px; }
+  .mini { width:100px; border-radius:6px; overflow:hidden; background:var(--ink); padding:6px; box-shadow:0 1px 3px rgba(16,24,40,.3); }
+  .mini .a { height:3px; width:56%; background:#f9fafb; border-radius:2px; }
+  .mini .b { height:10px; width:80%; background:#f9fafb; border-radius:2px; margin-top:5px; }
+  .mini .c { height:3px; border-radius:2px; background:rgba(255,255,255,.3); margin-top:5px; }
+  .mini .c span { display:block; height:3px; width:24%; background:var(--mint); border-radius:2px; }
+  .mini .d { display:flex; flex-wrap:wrap; gap:2px; margin-top:5px; }
+  .mini .d i { width:4px; height:4px; border-radius:1px; background:rgba(255,255,255,.2); display:block; }
+  .mini .d i.p { background:var(--mint); }
+</style>
+</head>
+<body>
+  <header>
+    <span class="tag">Estilo 3 de 5</span>
+    <h1>Banca nocturna</h1>
+    <p>Una sola cifra manda: el saldo. El avance pasa a barra de progreso con textura de puntos, y el resto de los datos se ordena en una retícula discreta. Es el estilo más parecido a una app de banco.</p>
+  </header>
+
+  <div class="board">
+    <section aria-label="Cartilla estilo banca nocturna">
+      <div class="cartilla">
+        <div class="top"><b>Extrapagos</b><span>Cartilla de pago</span></div>
+        <p class="person">Rosa Quispe Mamani<span>30 cuotas de S/ 50.00 · desde el 12 marzo 2026</span></p>
+
+        <div class="hero">
+          <div class="label">Saldo pendiente</div>
+          <div class="value">S/ 1,150.<small>00</small></div>
+        </div>
+
+        <div class="progress">
+          <div class="track"><div class="fill"></div></div>
+          <div class="legend"><span><b>7</b> de 30 cuotas pagadas</span><span>23%</span></div>
+        </div>
+
+        <div class="dots" id="dots" data-total="30" data-paid="7" aria-label="30 cuotas, 7 pagadas"></div>
+
+        <dl class="grid2">
+          <div><dt>Monto total</dt><dd>S/ 1,500.00</dd></div>
+          <div><dt>Cuota</dt><dd>S/ 50.00</dd></div>
+          <div><dt>Inicio</dt><dd>12 mar 2026</dd></div>
+          <div><dt>Vence</dt><dd>11 abr 2026</dd></div>
+        </dl>
+
+        <div class="status">
+          <span class="chip"><i></i>2 cuotas atrasadas</span>
+          <span class="count">Pagado: <b>S/ 350.00</b></span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="block">
+        <h2>Qué gana</h2>
+        <ul>
+          <li>El saldo es inconfundible a cualquier tamaño, incluso miniatura.</li>
+          <li>Proyecta seriedad financiera: el socio siente que su crédito está bajo control.</li>
+          <li>La retícula de puntos da textura de avance sin ocupar una fila por cuota.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Qué cuesta</h2>
+        <ul>
+          <li>Se pierde el detalle cuota por cuota: no sirve para discutir un número puntual.</li>
+          <li>El fondo oscuro consume mucha tinta si el cliente la imprime.</li>
+          <li>Los puntos pequeños se pierden en pantallas de gama baja.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Tokens</h2>
+        <div class="swatches">
+          <span class="sw"><i style="background:#0c111d"></i>gray-950</span>
+          <span class="sw"><i style="background:#161950"></i>brand-950</span>
+          <span class="sw"><i style="background:#465fff"></i>brand-500</span>
+          <span class="sw"><i style="background:#12b76a"></i>success-500</span>
+          <span class="sw"><i style="background:#f97066"></i>error-400</span>
+        </div>
+      </div>
+      <div class="block thumbblock">
+        <div class="real">
+          <div class="cap">Tamaño real · 250 px</div>
+          <div class="realscale" data-scale="0.5" style="width:250px"></div>
+        </div>
+        <div>
+          <div class="cap">Vista en WhatsApp</div>
+          <div class="frame">
+            <div class="realscale" data-scale="0.2" style="width:100px;border-radius:6px;box-shadow:0 1px 3px rgba(16,24,40,.3)"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const host = document.getElementById('dots');
+      const total = Number(host.dataset.total);
+      const paid = Number(host.dataset.paid);
+      for (let index = 1; index <= total; index += 1) {
+        const dot = document.createElement('i');
+        if (index <= paid) dot.className = 'p';
+        host.appendChild(dot);
+      }
+
+      const src = document.querySelector('.cartilla');
+      document.querySelectorAll('.realscale').forEach(function (host) {
+        const scale = Number(host.dataset.scale);
+        const clone = src.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
+        clone.style.transformOrigin = 'top left';
+        clone.style.transform = 'scale(' + scale + ')';
+        host.appendChild(clone);
+        host.style.height = clone.getBoundingClientRect().height + 'px';
+      });
+    })();
+  </script>
+</body>
+</html>

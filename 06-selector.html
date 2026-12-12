@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuración · Selector de cartilla</title>
+<style>
+  :root {
+    --gray-50:#f9fafb; --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-300:#d0d5dd;
+    --gray-400:#98a2b3; --gray-500:#667085; --gray-600:#475467; --gray-700:#344054; --gray-900:#101828;
+    --brand-50:#ecf3ff; --brand-100:#dde9ff; --brand-500:#465fff; --brand-600:#3641f5;
+    --success-500:#12b76a; --success-700:#027a48;
+    --error-600:#d92d20; --warning-600:#dc6803; --amber-300:#fec84b;
+    --orange-500:#fb6514; --pink:#ee46bc; --purple:#7a5af8; --brand-950:#161950; --ink:#0c111d;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --shadow-md:0 4px 8px -2px rgba(16,24,40,.1), 0 2px 4px -2px rgba(16,24,40,.06);
+    --focus-ring:0 0 0 4px rgba(70,95,255,.12);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px; width:1200px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  header.page { margin-bottom:24px; max-width:820px; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gray-700); background:#fff; border:1px solid var(--gray-300); border-radius:9999px; padding:4px 12px; margin-bottom:12px; }
+  h1 { font-size:30px; line-height:38px; margin:0 0 8px; }
+  header.page p { font-size:14px; line-height:20px; color:var(--gray-500); margin:0; }
+
+  .shell { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:12px; overflow:hidden; box-shadow:var(--shadow-md); }
+  .shell-top { display:flex; align-items:center; gap:12px; padding:14px 20px; background:#fff; border-bottom:1px solid var(--gray-200); }
+  .shell-top .crumb { font-size:13px; color:var(--gray-500); }
+  .shell-top .crumb b { color:var(--gray-900); font-weight:600; }
+  .shell-top .spacer { flex:1; }
+  .avatar { width:32px; height:32px; border-radius:9999px; background:var(--brand-50); color:var(--brand-600); display:grid; place-items:center; font-size:12px; font-weight:600; }
+
+  .tabs { display:flex; gap:4px; padding:0 20px; background:#fff; border-bottom:1px solid var(--gray-200); }
+  .tab { font-size:14px; font-weight:500; color:var(--gray-500); padding:12px 14px; border-bottom:2px solid transparent; }
+  .tab.active { color:var(--brand-500); border-bottom-color:var(--brand-500); }
+  .tab.new::after { content:"Nuevo"; font-size:9px; letter-spacing:.1em; text-transform:uppercase; background:var(--brand-50); color:var(--brand-600); border-radius:9999px; padding:2px 6px; margin-left:8px; vertical-align:middle; }
+
+  .body { display:grid; grid-template-columns:1fr 320px; gap:24px; padding:24px 20px 28px; }
+  .section-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:4px; }
+  .section-head h2 { font-size:20px; line-height:30px; margin:0; font-weight:600; }
+  .section-head span { font-size:12px; color:var(--gray-500); }
+  .section-sub { font-size:13px; color:var(--gray-500); margin:0 0 16px; }
+
+  .options { display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; }
+  .option { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:10px; text-align:left; font:inherit; cursor:pointer; }
+  .option:hover { border-color:var(--gray-300); }
+  .option:focus-visible { outline:none; box-shadow:var(--focus-ring); border-color:var(--brand-500); }
+  .option.selected { border-color:var(--brand-500); box-shadow:var(--focus-ring); }
+  .option .prev { height:110px; border-radius:8px; overflow:hidden; background:var(--gray-100); display:grid; place-items:center; margin-bottom:8px; }
+  .option .name { font-size:13px; font-weight:600; color:var(--gray-900); display:flex; align-items:center; gap:6px; }
+  .option .name .radio { width:14px; height:14px; border-radius:9999px; border:1.5px solid var(--gray-300); flex:0 0 14px; display:grid; place-items:center; }
+  .option.selected .name .radio { border-color:var(--brand-500); }
+  .option.selected .name .radio::after { content:""; width:7px; height:7px; border-radius:9999px; background:var(--brand-500); display:block; }
+  .option .hint { font-size:11px; color:var(--gray-500); margin-top:3px; line-height:15px; }
+
+  /* miniaturas de cada estilo */
+  .m { width:62px; border-radius:3px; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.15); background:#fff; }
+  .m .r { padding:2px; display:grid; gap:1px; }
+  .m i { display:block; }
+  .m-receipt { background:#fffdf7; padding:3px; font-family:var(--mono); font-size:3px; color:var(--gray-700); }
+  .m-receipt .l { height:1px; background:var(--gray-300); margin:2px 0; }
+  .m-receipt .g { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; }
+  .m-receipt .g i { height:4px; border:1px solid var(--gray-300); }
+  .m-receipt .g i.p { background:var(--success-500); border-color:var(--success-500); }
+  .m-carnet .hd { background:var(--brand-500); height:12px; }
+  .m-carnet .g { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; padding:2px; }
+  .m-carnet .g i { aspect-ratio:1; border-radius:9999px; border:1px solid var(--brand-100); }
+  .m-carnet .g i.p { background:var(--success-500); border-color:var(--success-500); }
+  .m-banca { background:var(--ink); padding:3px; }
+  .m-banca .a { height:2px; width:60%; background:#fff; border-radius:1px; }
+  .m-banca .b { height:6px; width:80%; background:#fff; border-radius:1px; margin-top:3px; }
+  .m-banca .c { height:2px; border-radius:1px; background:rgba(255,255,255,.25); margin-top:3px; }
+  .m-banca .c span { display:block; height:2px; width:25%; background:var(--success-500); border-radius:1px; }
+  .m-afiche { background:linear-gradient(150deg, var(--orange-500), var(--pink) 60%, var(--purple)); padding:3px; }
+  .m-afiche .a { width:14px; height:14px; border-radius:9999px; border:2px solid #fff; }
+  .m-afiche .b { height:2px; width:70%; background:#fff; border-radius:1px; margin-top:3px; }
+  .m-ejecutivo { border:1px solid var(--gray-300); padding:3px; }
+  .m-ejecutivo .a { height:1px; background:var(--gray-300); }
+  .m-ejecutivo .g { display:grid; grid-template-columns:repeat(10,1fr); gap:1px; margin-top:2px; }
+  .m-ejecutivo .g i { aspect-ratio:1; border:1px solid var(--gray-200); }
+  .m-ejecutivo .g i.p { background:var(--success-500); border-color:var(--success-500); }
+
+  .preview { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:16px; align-self:start; }
+  .preview h3 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 12px; }
+  .preview .stage { background:var(--gray-100); border-radius:8px; padding:14px; display:grid; place-items:center; }
+  .preview .stage img, .preview .stage .card { width:180px; }
+  .preview .note { font-size:12px; line-height:18px; color:var(--gray-500); margin:12px 0 0; }
+  .actions { display:flex; gap:8px; margin-top:16px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:13px; font-weight:500; border-radius:8px; padding:9px 14px; border:1px solid transparent; cursor:pointer; font-family:inherit; }
+  .btn-primary { background:var(--brand-500); color:#fff; }
+  .btn-primary:hover { background:var(--brand-600); }
+  .btn-outline { background:#fff; border-color:var(--gray-300); color:var(--gray-700); }
+  .btn:focus-visible { outline:none; box-shadow:var(--focus-ring); }
+  .save-note { font-size:11px; color:var(--gray-400); margin-top:10px; }
+
+  /* tarjeta dentro de la vista previa */
+  .pv { width:180px; border-radius:6px; overflow:hidden; background:#fff; box-shadow:0 1px 3px rgba(16,24,40,.16); }
+  .pv .band { background:var(--brand-500); height:26px; }
+  .pv .row { padding:5px 6px; display:grid; gap:3px; }
+  .pv .row b { display:block; height:2px; background:var(--gray-400); border-radius:1px; }
+  .pv .row b.w60 { width:60%; }
+  .pv .g { display:grid; grid-template-columns:repeat(5,1fr); gap:2px; padding:4px 6px 8px; }
+  .pv .g i { aspect-ratio:1; border-radius:9999px; border:1px solid var(--brand-100); display:block; }
+  .pv .g i.p { background:var(--success-500); border-color:var(--success-500); }
+  .pv .f { display:flex; justify-content:space-between; padding:5px 6px; border-top:1px solid var(--gray-200); }
+  .pv .f b { height:2px; width:22px; background:var(--gray-500); border-radius:1px; display:block; }
+
+  .footnote { display:flex; gap:16px; margin-top:20px; font-size:12px; color:var(--gray-500); }
+  .footnote span { display:inline-flex; align-items:center; gap:6px; }
+  .footnote i { width:8px; height:8px; border-radius:9999px; background:var(--warning-600); display:block; }
+</style>
+</head>
+<body>
+  <header class="page">
+    <span class="tag">Propuesta de ubicación</span>
+    <h1>Selector de estilo en Configuración</h1>
+    <p>La cartilla se elige una vez y queda guardada para el socio. El selector vive como pestaña dentro de Configuración, junto a las que ya existen, y muestra una vista previa real antes de compartir.</p>
+  </header>
+
+  <div class="shell">
+    <div class="shell-top">
+      <span class="crumb">Socio · <b>Configuración</b></span>
+      <span class="spacer"></span>
+      <span class="avatar">RQ</span>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <span class="tab" role="tab" aria-selected="false">Agentes</span>
+      <span class="tab" role="tab" aria-selected="false">Supervisores</span>
+      <span class="tab" role="tab" aria-selected="false">Sub-socios</span>
+      <span class="tab active new" role="tab" aria-selected="true">Cartilla</span>
+    </div>
+
+    <div class="body">
+      <div>
+        <div class="section-head">
+          <h2>Estilo de cartilla</h2>
+          <span>5 disponibles</span>
+        </div>
+        <p class="section-sub">Elegí cómo se ve la cartilla que compartís con tus clientes por WhatsApp.</p>
+
+        <div class="options" role="radiogroup" aria-label="Estilo de cartilla">
+          <button class="option" role="radio" aria-checked="false" type="button">
+            <span class="prev">
+              <span class="m m-receipt">
+                <i style="height:2px;width:70%;background:#1d2939"></i>
+                <span class="l"></span>
+                <span class="g">
+                  <i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i>
+                </span>
+              </span>
+            </span>
+            <span class="name"><span class="radio"></span>Recibo</span>
+            <span class="hint">Boleta con renglones punteados</span>
+          </button>
+
+          <button class="option selected" role="radio" aria-checked="true" type="button">
+            <span class="prev">
+              <span class="m m-carnet">
+                <span class="hd"></span>
+                <span class="g">
+                  <i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i>
+                </span>
+              </span>
+            </span>
+            <span class="name"><span class="radio"></span>Carnet</span>
+            <span class="hint">Sellos por cada cuota</span>
+          </button>
+
+          <button class="option" role="radio" aria-checked="false" type="button">
+            <span class="prev">
+              <span class="m m-banca">
+                <span class="a"></span>
+                <span class="b"></span>
+                <span class="c"><span></span></span>
+              </span>
+            </span>
+            <span class="name"><span class="radio"></span>Banca</span>
+            <span class="hint">Oscuro, saldo en grande</span>
+          </button>
+
+          <button class="option" role="radio" aria-checked="false" type="button">
+            <span class="prev">
+              <span class="m m-afiche">
+                <span class="a"></span>
+                <span class="b"></span>
+              </span>
+            </span>
+            <span class="name"><span class="radio"></span>Afiche</span>
+            <span class="hint">Color pleno y porcentaje</span>
+          </button>
+
+          <button class="option" role="radio" aria-checked="false" type="button">
+            <span class="prev">
+              <span class="m m-ejecutivo">
+                <span class="a"></span>
+                <span class="g">
+                  <i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+              </span>
+            </span>
+            <span class="name"><span class="radio"></span>Ejecutivo</span>
+            <span class="hint">Claro, las 30 cuotas completas</span>
+          </button>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="button">Guardar estilo</button>
+          <button class="btn btn-outline" type="button">Cambiar</button>
+        </div>
+        <p class="save-note">El cambio aplica a la próxima cartilla que compartas. Las ya enviadas no se modifican.</p>
+      </div>
+
+      <aside class="preview">
+        <h3>Vista previa</h3>
+        <div class="stage">
+          <div class="pv">
+            <div class="band"></div>
+            <div class="row">
+              <b class="w60"></b>
+              <b style="width:80%"></b>
+              <b style="width:45%;background:var(--gray-300)"></b>
+            </div>
+            <div class="g">
+              <i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i>
+              <i class="p"></i><i class="p"></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="f"><b></b><b></b><b></b></div>
+          </div>
+        </div>
+        <p class="note">La vista previa usa los datos de tu cartilla real, no un ejemplo genérico.</p>
+        <div class="actions">
+          <button class="btn btn-outline" type="button">Compartir esta cartilla</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <span><i></i>Decisión abierta: pestaña dentro de Configuración, o sección propia en un ajuste del socio.</span>
+    <span><i></i>Los permisos de sub-socio y agente no cambian: ellos siguen compartiendo la cartilla del crédito.</span>
+  </div>
+</body>
+</html>

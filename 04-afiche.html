@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartilla · Estilo 4 · Afiche</title>
+<style>
+  :root {
+    --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-400:#98a2b3; --gray-500:#667085;
+    --gray-700:#344054; --gray-900:#101828;
+    --orange-400:#fd853a; --orange-500:#fb6514; --orange-600:#ec4a0a;
+    --pink:#ee46bc; --purple:#7a5af8; --amber-200:#fedf89; --amber-300:#fec84b;
+    --white:#ffffff; --ink:#1d0a2e;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px; width:1200px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  header { margin-bottom:28px; max-width:760px; }
+  header .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#9c2a10; background:#ffead5; border-radius:9999px; padding:4px 12px; margin-bottom:12px; }
+  h1 { font-size:30px; line-height:38px; margin:0 0 8px; }
+  header p { font-size:14px; line-height:20px; color:var(--gray-500); margin:0; }
+  .board { display:grid; grid-template-columns:500px 1fr; gap:40px; align-items:start; }
+
+  .cartilla {
+    width:500px; border-radius:24px; overflow:hidden; color:var(--white); position:relative;
+    background:linear-gradient(150deg, var(--orange-500) 0%, var(--pink) 52%, var(--purple) 100%);
+    box-shadow:0 20px 24px -4px rgba(16,24,40,.18), 0 8px 8px -4px rgba(16,24,40,.12);
+  }
+  .head { padding:24px 26px 0; display:flex; justify-content:space-between; align-items:center; font-size:10px; letter-spacing:.2em; text-transform:uppercase; }
+  .head .mark { font-weight:700; letter-spacing:.24em; font-size:11px; }
+  .head .pill { border:1px solid rgba(255,255,255,.5); border-radius:9999px; padding:3px 10px; letter-spacing:.12em; }
+
+  .hero { padding:14px 26px 0; display:flex; align-items:center; gap:22px; }
+  .ring { position:relative; width:132px; height:132px; flex:0 0 132px; }
+  .ring svg { display:block; transform:rotate(-90deg); }
+  .ring .pct { position:absolute; inset:0; display:grid; place-items:center; text-align:center; }
+  .ring .pct b { font-size:34px; line-height:34px; font-weight:800; letter-spacing:-.03em; display:block; }
+  .ring .pct span { font-size:9px; letter-spacing:.16em; text-transform:uppercase; opacity:.85; }
+
+  .who h2 { font-size:28px; line-height:32px; font-weight:800; letter-spacing:-.03em; margin:0; }
+  .who p { margin:6px 0 0; font-size:13px; line-height:19px; opacity:.92; }
+  .who .big { margin-top:10px; font-size:19px; font-weight:700; letter-spacing:-.02em; }
+
+  .ribbon { margin:20px 26px 0; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); border-radius:14px; padding:12px 16px; display:flex; align-items:center; gap:10px; }
+  .ribbon .dot { width:9px; height:9px; border-radius:9999px; background:var(--amber-300); flex:0 0 9px; }
+  .ribbon p { margin:0; font-size:13px; font-weight:600; }
+
+  .facts { display:grid; grid-template-columns:1fr 1fr 1fr; margin-top:18px; background:rgba(29,10,46,.22); }
+  .facts div { padding:14px 26px; }
+  .facts div + div { border-left:1px solid rgba(255,255,255,.22); }
+  .facts dt { font-size:9px; letter-spacing:.16em; text-transform:uppercase; opacity:.8; margin:0 0 4px; }
+  .facts dd { margin:0; font-size:17px; font-weight:700; letter-spacing:-.02em; }
+
+  .strip { display:flex; gap:4px; padding:18px 26px 24px; align-items:center; }
+  .strip i { flex:1; height:12px; border-radius:3px; background:rgba(255,255,255,.26); display:block; }
+  .strip i.p { background:var(--white); }
+  .strip .more { flex:0 0 auto; font-size:10px; letter-spacing:.14em; text-transform:uppercase; opacity:.85; margin-left:8px; }
+
+  .side h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 10px; }
+  .side .block { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .side ul { margin:0; padding-left:18px; font-size:14px; line-height:22px; color:var(--gray-700); }
+  .side li + li { margin-top:4px; }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--gray-500); font-family:ui-monospace, Menlo, monospace; }
+  .sw i { width:18px; height:18px; border-radius:4px; border:1px solid rgba(16,24,40,.1); display:block; }
+  .thumbblock { display:flex; align-items:flex-start; gap:24px; }
+  .real { width:250px; }
+  .realscale { width:250px; overflow:hidden; }
+  .cap { font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .frame { width:120px; border-radius:12px; background:#e5ddd5; padding:10px; }
+  .mini { width:100px; border-radius:8px; overflow:hidden; background:linear-gradient(150deg, var(--orange-500), var(--pink) 60%, var(--purple)); padding:7px; color:#fff; box-shadow:0 1px 3px rgba(16,24,40,.3); }
+  .mini .r { display:flex; align-items:center; gap:4px; }
+  .mini .r .o { width:16px; height:16px; border-radius:9999px; border:2px solid rgba(255,255,255,.9); }
+  .mini .r .t { flex:1; }
+  .mini .r .t b { display:block; height:3px; width:80%; background:#fff; border-radius:2px; }
+  .mini .r .t i { display:block; height:2px; width:55%; background:rgba(255,255,255,.75); border-radius:2px; margin-top:2px; }
+  .mini .f { display:flex; gap:1px; margin-top:6px; }
+  .mini .f i { flex:1; height:4px; border-radius:1px; background:rgba(255,255,255,.3); }
+  .mini .f i.p { background:#fff; }
+</style>
+</head>
+<body>
+  <header>
+    <span class="tag">Estilo 4 de 5</span>
+    <h1>Afiche de avance</h1>
+    <p>Un cartel, no un documento: porcentaje gigante, color saturado y una frase que dice cómo va el crédito. Pensado para frenar el scroll en el chat y para que el socio lo comparta con orgullo.</p>
+  </header>
+
+  <div class="board">
+    <section aria-label="Cartilla estilo afiche">
+      <div class="cartilla">
+        <div class="head"><span class="mark">Extrapagos</span><span class="pill">Cartilla</span></div>
+
+        <div class="hero">
+          <div class="ring">
+            <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+              <circle cx="66" cy="66" r="58" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="12"></circle>
+              <circle cx="66" cy="66" r="58" fill="none" stroke="#ffffff" stroke-width="12"
+                      stroke-linecap="round" stroke-dasharray="84 280"></circle>
+            </svg>
+            <div class="pct"><b>23%</b><span>pagado</span></div>
+          </div>
+          <div class="who">
+            <h2>Rosa Quispe Mamani</h2>
+            <p>30 cuotas de S/ 50.00<br>12 marzo — 11 abril 2026</p>
+            <div class="big">Saldo S/ 1,150.00</div>
+          </div>
+        </div>
+
+        <div class="ribbon">
+          <span class="dot"></span>
+          <p>Va al día: 7 cuotas pagadas, 2 atrasadas</p>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Monto</dt><dd>S/ 1,500</dd></div>
+          <div><dt>Cuota</dt><dd>S/ 50</dd></div>
+          <div><dt>Atrasadas</dt><dd>2</dd></div>
+        </dl>
+
+        <div class="strip" id="strip" data-total="30" data-paid="7" aria-label="30 cuotas, 7 pagadas">
+          <span class="more">7 / 30</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="block">
+        <h2>Qué gana</h2>
+        <ul>
+          <li>Es el único estilo que se detiene en el feed: color pleno y cifra porcentual.</li>
+          <li>Comunica sin leer: el avance se entiende de un golpe.</li>
+          <li>Se siente como un logro compartible, no como una cobranza.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Qué cuesta</h2>
+        <ul>
+          <li>Menos preciso para auditar: el detalle queda en barras sin número de cuota.</li>
+          <li>El porcentaje puede confundir cuando el crédito es de interés fijo.</li>
+          <li>Al imprimir en blanco y negro pierde casi todo su carácter.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Tokens</h2>
+        <div class="swatches">
+          <span class="sw"><i style="background:#fb6514"></i>orange-500</span>
+          <span class="sw"><i style="background:#ee46bc"></i>pink-500</span>
+          <span class="sw"><i style="background:#7a5af8"></i>purple-500</span>
+          <span class="sw"><i style="background:#fec84b"></i>warning-300</span>
+          <span class="sw"><i style="background:#ffffff"></i>white</span>
+        </div>
+      </div>
+      <div class="block thumbblock">
+        <div class="real">
+          <div class="cap">Tamaño real · 250 px</div>
+          <div class="realscale" data-scale="0.5" style="width:250px"></div>
+        </div>
+        <div>
+          <div class="cap">Vista en WhatsApp</div>
+          <div class="frame">
+            <div class="realscale" data-scale="0.2" style="width:100px;border-radius:8px;box-shadow:0 1px 3px rgba(16,24,40,.3)"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const host = document.getElementById('strip');
+      const total = Number(host.dataset.total);
+      const paid = Number(host.dataset.paid);
+      const more = host.querySelector('.more');
+      for (let index = 1; index <= total; index += 1) {
+        const bar = document.createElement('i');
+        if (index <= paid) bar.className = 'p';
+        host.insertBefore(bar, more);
+      }
+
+      const src = document.querySelector('.cartilla');
+      document.querySelectorAll('.realscale').forEach(function (host) {
+        const scale = Number(host.dataset.scale);
+        const clone = src.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
+        clone.style.transformOrigin = 'top left';
+        clone.style.transform = 'scale(' + scale + ')';
+        host.appendChild(clone);
+        host.style.height = clone.getBoundingClientRect().height + 'px';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Extrapagos · Propuesta: 5 estilos de cartilla</title>
+<style>
+  :root {
+    --gray-50:#f9fafb; --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-300:#d0d5dd;
+    --gray-400:#98a2b3; --gray-500:#667085; --gray-700:#344054; --gray-900:#101828;
+    --brand-50:#ecf3ff; --brand-500:#465fff; --brand-600:#3641f5;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --shadow-md:0 4px 8px -2px rgba(16,24,40,.1), 0 2px 4px -2px rgba(16,24,40,.06);
+    --shadow-lg:0 12px 16px -4px rgba(16,24,40,.08), 0 4px 6px -2px rgba(16,24,40,.03);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  .wrap { max-width:1180px; margin:0 auto; padding:40px 24px 80px; }
+
+  header.top { background:#fff; border-bottom:1px solid var(--gray-200); }
+  header.top .wrap { padding:36px 24px 30px; }
+  .eyebrow { font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--brand-600); background:var(--brand-50); border-radius:9999px; padding:4px 12px; display:inline-block; margin-bottom:14px; }
+  h1 { font-size:34px; line-height:42px; margin:0 0 10px; letter-spacing:-.02em; }
+  .lead { font-size:15px; line-height:24px; color:var(--gray-500); max-width:760px; margin:0; }
+  .meta { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:20px; font-size:13px; color:var(--gray-500); }
+  .meta b { color:var(--gray-900); font-weight:600; }
+
+  .how { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:18px 22px; margin:28px 0 0; box-shadow:var(--shadow-md); }
+  .how h2 { font-size:15px; margin:0 0 8px; }
+  .how ol { margin:0; padding-left:20px; font-size:14px; line-height:24px; color:var(--gray-700); }
+
+  .cards { display:grid; gap:28px; margin-top:32px; }
+  .card { background:#fff; border:1px solid var(--gray-200); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-lg); display:grid; grid-template-columns:1fr 320px; }
+  .shot { padding:20px; background:var(--gray-50); display:block; }
+  .shot img { width:100%; height:auto; display:block; border-radius:8px; box-shadow:0 1px 3px rgba(16,24,40,.12); }
+  .info { padding:24px; border-left:1px solid var(--gray-200); }
+  .num { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--brand-600); }
+  .info h3 { font-size:22px; line-height:28px; margin:8px 0 12px; letter-spacing:-.01em; }
+  .info dl { margin:0; display:grid; gap:14px; }
+  .info dt { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:3px; }
+  .info dd { margin:0; font-size:14px; line-height:21px; color:var(--gray-700); }
+  .open { display:inline-flex; align-items:center; gap:6px; margin-top:18px; font-size:14px; font-weight:600; color:var(--brand-500); text-decoration:none; border-bottom:2px solid transparent; }
+  .open:hover { border-bottom-color:var(--brand-500); }
+  .open:focus-visible { outline:none; box-shadow:0 0 0 4px rgba(70,95,255,.12); border-radius:4px; }
+
+  footer { margin-top:48px; font-size:13px; color:var(--gray-500); line-height:21px; }
+
+  @media (max-width:860px) {
+    .card { grid-template-columns:1fr; }
+    .info { border-left:0; border-top:1px solid var(--gray-200); }
+    h1 { font-size:26px; line-height:34px; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="eyebrow">Propuesta de diseño</span>
+      <h1>Cinco estilos de cartilla para compartir</h1>
+      <p class="lead">A partir del issue #169: el socio elige cómo se ve la cartilla que envía a sus clientes. Estas son cinco direcciones visuales distintas, cada una con lo que gana y lo que cuesta. La idea es elegir una y descartar el resto antes de escribir código.</p>
+      <div class="meta">
+        <span>Producto: <b>Extrapagos</b></span>
+        <span>Pantalla actual: <b>Cartilla de pago compartida por WhatsApp</b></span>
+        <span>Medidas: <b>250 px de ancho real, exportada a 2×</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="how">
+      <h2>Cómo mirar esta propuesta</h2>
+      <ol>
+        <li>Mirá cada lámina completa: la tarjeta grande es el diseño; a la derecha están los trade-offs y las miniaturas a tamaño real.</li>
+        <li>Prestá atención a la miniatura de WhatsApp: ahí es donde la cartilla realmente se ve.</li>
+        <li>Elegí un estilo por número. No hace falta combinar: cada uno es una dirección completa.</li>
+        <li>Si querés ver una lámina en detalle, abrí el enlace "Ver lámina completa".</li>
+      </ol>
+    </section>
+
+    <div class="cards">
+      <article class="card">
+        <a class="shot" href="01-recibo.html" aria-label="Abrir lámina del estilo Recibo">
+          <img src="png/01-recibo.png" alt="Lámina del estilo 1, Recibo de caja: cartilla con tipografía monoespaciada, renglones punteados y borde troquelado">
+        </a>
+        <div class="info">
+          <span class="num">Estilo 1</span>
+          <h3>Recibo de caja</h3>
+          <dl>
+            <div><dt>Qué gana</dt><dd>Se lee como un comprobante: refuerza que el pago quedó registrado. Sirve impreso en térmica.</dd></div>
+            <div><dt>Qué cuesta</dt><dd>Se siente antiguo y ocupa más ancho; los nombres largos piden dos líneas.</dd></div>
+          </dl>
+          <a class="open" href="01-recibo.html">Ver lámina completa</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="02-carnet.html" aria-label="Abrir lámina del estilo Carnet de sellos">
+          <img src="png/02-carnet.png" alt="Lámina del estilo 2, Carnet de sellos: cuotas representadas como sellos circulares, con las pagadas marcadas en verde">
+        </a>
+        <div class="info">
+          <span class="num">Estilo 2</span>
+          <h3>Carnet de sellos</h3>
+          <dl>
+            <div><dt>Qué gana</dt><dd>El avance se siente propio y coleccionable. Los sellos son grandes y legibles en la miniatura.</dd></div>
+            <div><dt>Qué cuesta</dt><dd>30 círculos gastan altura; con 60 cuotas la retícula se densifica y hay que achicar.</dd></div>
+          </dl>
+          <a class="open" href="02-carnet.html">Ver lámina completa</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="03-banca.html" aria-label="Abrir lámina del estilo Banca nocturna">
+          <img src="png/03-banca.png" alt="Lámina del estilo 3, Banca nocturna: tarjeta oscura con el saldo en tamaño grande y barra de progreso">
+        </a>
+        <div class="info">
+          <span class="num">Estilo 3</span>
+          <h3>Banca nocturna</h3>
+          <dl>
+            <div><dt>Qué gana</dt><dd>El saldo es inconfundible a cualquier tamaño y el tono es premium, tipo app de banco.</dd></div>
+            <div><dt>Qué cuesta</dt><dd>Se pierde el detalle cuota por cuota y el fondo oscuro consume tinta si se imprime.</dd></div>
+          </dl>
+          <a class="open" href="03-banca.html">Ver lámina completa</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="04-afiche.html" aria-label="Abrir lámina del estilo Afiche de avance">
+          <img src="png/04-afiche.png" alt="Lámina del estilo 4, Afiche de avance: tarjeta con degradado naranja a violeta y anillo de porcentaje pagado">
+        </a>
+        <div class="info">
+          <span class="num">Estilo 4</span>
+          <h3>Afiche de avance</h3>
+          <dl>
+            <div><dt>Qué gana</dt><dd>El más llamativo en el chat: color pleno y porcentaje que comunica sin leer.</dd></div>
+            <div><dt>Qué cuesta</dt><dd>El menos preciso para auditar y pierde casi todo su carácter en blanco y negro.</dd></div>
+          </dl>
+          <a class="open" href="04-afiche.html">Ver lámina completa</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="05-ejecutivo.html" aria-label="Abrir lámina del estilo Ejecutivo claro">
+          <img src="png/05-ejecutivo.png" alt="Lámina del estilo 5, Ejecutivo claro: tarjeta blanca con retícula de 10 por 3 que muestra las 30 cuotas">
+        </a>
+        <div class="info">
+          <span class="num">Estilo 5</span>
+          <h3>Ejecutivo claro</h3>
+          <dl>
+            <div><dt>Qué gana</dt><dd>Las 30 cuotas completas, máxima legibilidad, y nada depende del color.</dd></div>
+            <div><dt>Qué cuesta</dt><dd>No emociona en el chat y se parece al estilo actual, así que no se percibe como novedad.</dd></div>
+          </dl>
+          <a class="open" href="05-ejecutivo.html">Ver lámina completa</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="06-selector.html" aria-label="Abrir lámina del selector en Configuración">
+          <img src="png/06-selector.png" alt="Lámina del selector: pestaña Cartilla dentro de Configuración con las cinco opciones y vista previa">
+        </a>
+        <div class="info">
+          <span class="num">Además</span>
+          <h3>Dónde se elige</h3>
+          <dl>
+            <div><dt>Propuesta</dt><dd>Una pestaña "Cartilla" dentro de Configuración, con las cinco opciones y vista previa de la cartilla real.</dd></div>
+            <div><dt>Decisión abierta</dt><dd>Si va ahí o en un ajuste propio del socio; hoy Configuración es una pantalla de administración de agentes.</dd></div>
+          </dl>
+          <a class="open" href="06-selector.html">Ver lámina completa</a>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      <p>Las cinco propuestas mantienen la misma información obligatoria: monto, cuota, fechas, nombre, avance de cuotas, saldo, cuotas pagadas y cuotas atrasadas. Cambia la forma de mostrarla, no los datos.</p>
+      <p>Colores y tipografía salen del design system del proyecto. Las tarjetas se muestran a 2× sobre el tamaño real de 250 px que usa hoy el generador de cartillas.</p>
+    </footer>
+  </main>
+</body>
+</html>

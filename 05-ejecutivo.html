@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartilla · Estilo 5 · Ejecutivo claro</title>
+<style>
+  :root {
+    --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-300:#d0d5dd; --gray-400:#98a2b3;
+    --gray-500:#667085; --gray-600:#475467; --gray-700:#344054; --gray-800:#1d2939; --gray-900:#101828;
+    --brand-500:#465fff; --brand-700:#2a31d8;
+    --success-500:#12b76a; --success-700:#027a48; --error-600:#d92d20; --warning-600:#dc6803;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px; width:1200px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  header { margin-bottom:28px; max-width:760px; }
+  header .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gray-700); background:#fff; border:1px solid var(--gray-300); border-radius:9999px; padding:4px 12px; margin-bottom:12px; }
+  h1 { font-size:30px; line-height:38px; margin:0 0 8px; }
+  header p { font-size:14px; line-height:20px; color:var(--gray-500); margin:0; }
+  .board { display:grid; grid-template-columns:500px 1fr; gap:40px; align-items:start; }
+
+  .cartilla {
+    width:500px; background:#fff; border:1px solid var(--gray-300); padding:26px 26px 18px;
+    box-shadow:0 12px 16px -4px rgba(16,24,40,.08), 0 4px 6px -2px rgba(16,24,40,.03);
+  }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; padding-bottom:16px; border-bottom:1px solid var(--gray-200); }
+  .ident .mark { font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--gray-400); }
+  .ident h2 { font-size:17px; line-height:24px; font-weight:600; margin:8px 0 0; letter-spacing:-.01em; color:var(--gray-900); }
+  .ident p { margin:2px 0 0; font-size:12px; color:var(--gray-500); }
+  .balance { text-align:right; }
+  .balance .label { font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--gray-400); }
+  .balance .value { font-family:var(--mono); font-size:22px; line-height:28px; font-weight:600; letter-spacing:-.02em; color:var(--gray-900); margin-top:4px; }
+  .balance .value.due { color:var(--warning-600); }
+
+  .lines { display:grid; gap:0; padding:14px 0 16px; border-bottom:1px solid var(--gray-200); }
+  .lines div { display:flex; justify-content:space-between; align-items:baseline; padding:5px 0; font-size:12px; }
+  .lines dt { color:var(--gray-500); letter-spacing:.02em; }
+  .lines dd { margin:0; font-family:var(--mono); color:var(--gray-800); }
+
+  .grid { display:grid; grid-template-columns:repeat(10, 1fr); gap:6px; padding:18px 0 16px; border-bottom:1px solid var(--gray-200); }
+  .cell { aspect-ratio:1; border:1px solid var(--gray-200); border-radius:4px; display:grid; place-items:center; font-size:10px; font-weight:500; color:var(--gray-400); font-family:var(--mono); position:relative; }
+  .cell.paid { border-color:var(--success-500); background:#f6fef9; color:var(--success-700); font-weight:700; }
+  .cell.paid::after { content:""; position:absolute; inset:auto 2px 2px auto; width:4px; height:4px; border-radius:9999px; background:var(--success-500); }
+
+  .foot { display:flex; justify-content:space-between; align-items:center; padding-top:14px; }
+  .foot .pair { display:flex; gap:26px; }
+  .foot .pair div span { display:block; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--gray-400); margin-bottom:3px; }
+  .foot .pair div b { font-family:var(--mono); font-size:13px; font-weight:600; color:var(--gray-800); }
+  .foot .late b { color:var(--error-600); }
+  .foot .ok b { color:var(--success-700); }
+
+  .side h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 10px; }
+  .side .block { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .side ul { margin:0; padding-left:18px; font-size:14px; line-height:22px; color:var(--gray-700); }
+  .side li + li { margin-top:4px; }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--gray-500); font-family:var(--mono); }
+  .sw i { width:18px; height:18px; border-radius:4px; border:1px solid rgba(16,24,40,.1); display:block; }
+  .thumbblock { display:flex; align-items:flex-start; gap:24px; }
+  .real { width:250px; }
+  .realscale { width:250px; overflow:hidden; }
+  .cap { font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .frame { width:120px; border-radius:12px; background:#e5ddd5; padding:10px; }
+  .mini { width:100px; border-radius:3px; overflow:hidden; background:#fff; padding:5px; box-shadow:0 1px 3px rgba(16,24,40,.2); }
+  .mini .h { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--gray-200); padding-bottom:3px; }
+  .mini .h b { display:block; width:34px; height:2px; background:var(--gray-500); border-radius:1px; }
+  .mini .h i { display:block; width:22px; height:4px; background:var(--gray-800); border-radius:1px; }
+  .mini .g { display:grid; grid-template-columns:repeat(10,1fr); gap:1px; margin-top:4px; }
+  .mini .g i { aspect-ratio:1; border:1px solid var(--gray-200); border-radius:1px; display:block; }
+  .mini .g i.p { background:var(--success-500); border-color:var(--success-500); }
+</style>
+</head>
+<body>
+  <header>
+    <span class="tag">Estilo 5 de 5</span>
+    <h1>Ejecutivo claro</h1>
+    <p>La misma información que hoy, ordenada con reglas finas y una retícula de 10 × 3 que muestra las 30 cuotas completas. Sin adornos: se imprime perfecto y se lee en cualquier pantalla.</p>
+  </header>
+
+  <div class="board">
+    <section aria-label="Cartilla estilo ejecutivo claro">
+      <div class="cartilla">
+        <div class="top">
+          <div class="ident">
+            <div class="mark">Extrapagos</div>
+            <h2>Rosa Quispe Mamani</h2>
+            <p>Cartilla de pago · 30 cuotas de S/ 50.00</p>
+          </div>
+          <div class="balance">
+            <div class="label">Saldo</div>
+            <div class="value due">S/ 1,150.00</div>
+          </div>
+        </div>
+
+        <dl class="lines">
+          <div><dt>Monto total</dt><dd>S/ 1,500.00</dd></div>
+          <div><dt>Fecha de inicio</dt><dd>12 marzo 2026</dd></div>
+          <div><dt>Vencimiento</dt><dd>11 abril 2026</dd></div>
+        </dl>
+
+        <div class="grid" id="grid" data-total="30" data-paid="7" aria-label="30 cuotas, 7 pagadas"></div>
+
+        <div class="foot">
+          <div class="pair">
+            <div class="ok"><span>Pagadas</span><b>7 / 30</b></div>
+            <div><span>Pagado</span><b>S/ 350.00</b></div>
+            <div class="late"><span>Atrasadas</span><b>2</b></div>
+          </div>
+          <div><span style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-400);display:block;margin-bottom:3px">Cuota</span><b style="font-family:var(--mono);font-size:13px;color:var(--gray-800)">S/ 50.00</b></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="block">
+        <h2>Qué gana</h2>
+        <ul>
+          <li>Las 30 cuotas se ven completas: sirve para reclamar o verificar un número exacto.</li>
+          <li>Máxima legibilidad y contraste; nada depende del color.</li>
+          <li>Imprime limpio en blanco y negro y en papel común.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Qué cuesta</h2>
+        <ul>
+          <li>No emociona: en el chat se ve como un documento más.</li>
+          <li>La retícula de 10 columnas obliga a celdas chicas en pantallas angostas.</li>
+          <li>Se parece demasiado al estilo actual: no se percibe como novedad.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Tokens</h2>
+        <div class="swatches">
+          <span class="sw"><i style="background:#ffffff"></i>white</span>
+          <span class="sw"><i style="background:#101828"></i>gray-900</span>
+          <span class="sw"><i style="background:#667085"></i>gray-500</span>
+          <span class="sw"><i style="background:#12b76a"></i>success-500</span>
+          <span class="sw"><i style="background:#dc6803"></i>warning-600</span>
+        </div>
+      </div>
+      <div class="block thumbblock">
+        <div class="real">
+          <div class="cap">Tamaño real · 250 px</div>
+          <div class="realscale" data-scale="0.5" style="width:250px"></div>
+        </div>
+        <div>
+          <div class="cap">Vista en WhatsApp</div>
+          <div class="frame">
+            <div class="realscale" data-scale="0.2" style="width:100px;border-radius:3px;box-shadow:0 1px 3px rgba(16,24,40,.2)"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      function fill(host) {
+        const total = Number(host.dataset.total);
+        const paid = Number(host.dataset.paid);
+        for (let index = 1; index <= total; index += 1) {
+          const cell = document.createElement('div');
+          cell.className = index <= paid ? 'cell paid' : 'cell';
+          cell.textContent = String(index);
+          host.appendChild(cell);
+        }
+      }
+      fill(document.getElementById('grid'));
+
+      const src = document.querySelector('.cartilla');
+      document.querySelectorAll('.realscale').forEach(function (host) {
+        const scale = Number(host.dataset.scale);
+        const clone = src.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
+        clone.style.transformOrigin = 'top left';
+        clone.style.transform = 'scale(' + scale + ')';
+        host.appendChild(clone);
+        host.style.height = clone.getBoundingClientRect().height + 'px';
+      });
+    })();
+  </script>
+</body>
+</html>
