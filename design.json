@@ -74,10 +74,10 @@
     },
     {
       "file": "06-selector.html",
-      "title": "Selector en Configuración",
-      "tradeoff": "Muestra las 5 opciones con vista previa real; agrega una pestaña a una pantalla de administración",
-      "width": 1200,
-      "height": 886
+      "title": "Selector en Configuración (10 plantillas)",
+      "tradeoff": "Muestra las diez opciones agrupadas con vista previa real; diez miniaturas exigen agrupar y desplazar en móvil",
+      "width": 1240,
+      "height": 1018
     }
   ]
 }

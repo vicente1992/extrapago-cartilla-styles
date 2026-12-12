@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Configuración · Selector de cartilla</title>
+<title>Configuración · Selector de plantilla de cartilla</title>
 <style>
   :root {
     --gray-50:#f9fafb; --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-300:#d0d5dd;
     --gray-400:#98a2b3; --gray-500:#667085; --gray-600:#475467; --gray-700:#344054; --gray-900:#101828;
-    --brand-50:#ecf3ff; --brand-100:#dde9ff; --brand-500:#465fff; --brand-600:#3641f5;
-    --success-500:#12b76a; --success-700:#027a48;
-    --error-600:#d92d20; --warning-600:#dc6803; --amber-300:#fec84b;
-    --orange-500:#fb6514; --pink:#ee46bc; --purple:#7a5af8; --brand-950:#161950; --ink:#0c111d;
+    --brand-50:#ecf3ff; --brand-100:#dde9ff; --brand-500:#465fff; --brand-600:#3641f5; --brand-800:#252dae; --brand-950:#161950;
+    --success-500:#12b76a; --success-700:#027a48; --error-600:#d92d20; --warning-600:#dc6803;
+    --orange-500:#fb6514; --pink:#ee46bc; --purple:#7a5af8; --ink:#0c111d; --paper:#fdfdfb;
     --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     --shadow-md:0 4px 8px -2px rgba(16,24,40,.1), 0 2px 4px -2px rgba(16,24,40,.06);
     --focus-ring:0 0 0 4px rgba(70,95,255,.12);
   }
   * { box-sizing:border-box; }
-  body { margin:0; padding:40px; width:1200px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
-  header.page { margin-bottom:24px; max-width:820px; }
+  body { margin:0; padding:40px; width:1240px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  header.page { margin-bottom:24px; max-width:860px; }
   .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gray-700); background:#fff; border:1px solid var(--gray-300); border-radius:9999px; padding:4px 12px; margin-bottom:12px; }
-  h1 { font-size:30px; line-height:38px; margin:0 0 8px; }
-  header.page p { font-size:14px; line-height:20px; color:var(--gray-500); margin:0; }
+  h1 { font-size:30px; line-height:38px; margin:0 0 8px; letter-spacing:-.02em; }
+  header.page p { font-size:14px; line-height:21px; color:var(--gray-500); margin:0; }
 
   .shell { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:12px; overflow:hidden; box-shadow:var(--shadow-md); }
   .shell-top { display:flex; align-items:center; gap:12px; padding:14px 20px; background:#fff; border-bottom:1px solid var(--gray-200); }
@@ -36,86 +36,138 @@
   .tab.active { color:var(--brand-500); border-bottom-color:var(--brand-500); }
   .tab.new::after { content:"Nuevo"; font-size:9px; letter-spacing:.1em; text-transform:uppercase; background:var(--brand-50); color:var(--brand-600); border-radius:9999px; padding:2px 6px; margin-left:8px; vertical-align:middle; }
 
-  .body { display:grid; grid-template-columns:1fr 320px; gap:24px; padding:24px 20px 28px; }
-  .section-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:4px; }
-  .section-head h2 { font-size:20px; line-height:30px; margin:0; font-weight:600; }
-  .section-head span { font-size:12px; color:var(--gray-500); }
-  .section-sub { font-size:13px; color:var(--gray-500); margin:0 0 16px; }
+  .body { display:grid; grid-template-columns:1fr 316px; gap:24px; padding:22px 20px 26px; }
+  .head-row { display:flex; align-items:baseline; justify-content:space-between; }
+  .head-row h2 { font-size:20px; line-height:30px; margin:0; font-weight:600; }
+  .head-row span { font-size:12px; color:var(--gray-500); }
+  .sub { font-size:13px; color:var(--gray-500); margin:2px 0 0; }
 
-  .options { display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; }
-  .option { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:10px; text-align:left; font:inherit; cursor:pointer; }
+  .group-label { display:flex; align-items:center; gap:10px; margin:16px 0 10px; }
+  .group-label h3 { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gray-500); margin:0; font-weight:600; }
+  .group-label i { flex:1; height:1px; background:var(--gray-200); display:block; }
+
+  .options { display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; }
+  .option { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:8px; text-align:left; font:inherit; cursor:pointer; position:relative; }
   .option:hover { border-color:var(--gray-300); }
   .option:focus-visible { outline:none; box-shadow:var(--focus-ring); border-color:var(--brand-500); }
   .option.selected { border-color:var(--brand-500); box-shadow:var(--focus-ring); }
-  .option .prev { height:110px; border-radius:8px; overflow:hidden; background:var(--gray-100); display:grid; place-items:center; margin-bottom:8px; }
-  .option .name { font-size:13px; font-weight:600; color:var(--gray-900); display:flex; align-items:center; gap:6px; }
-  .option .name .radio { width:14px; height:14px; border-radius:9999px; border:1.5px solid var(--gray-300); flex:0 0 14px; display:grid; place-items:center; }
+  .option .prev { height:110px; border-radius:8px; background:var(--gray-100); display:grid; place-items:center; margin-bottom:7px; overflow:hidden; }
+  .option .name { font-size:12px; font-weight:600; color:var(--gray-900); display:flex; align-items:center; gap:5px; line-height:15px; }
+  .option .name .radio { width:12px; height:12px; border-radius:9999px; border:1.5px solid var(--gray-300); flex:0 0 12px; display:grid; place-items:center; }
   .option.selected .name .radio { border-color:var(--brand-500); }
-  .option.selected .name .radio::after { content:""; width:7px; height:7px; border-radius:9999px; background:var(--brand-500); display:block; }
-  .option .hint { font-size:11px; color:var(--gray-500); margin-top:3px; line-height:15px; }
+  .option.selected .name .radio::after { content:""; width:6px; height:6px; border-radius:9999px; background:var(--brand-500); display:block; }
+  .option .hint { font-size:10px; color:var(--gray-500); margin-top:2px; line-height:13px; }
+  .option .badge { position:absolute; top:4px; right:4px; font-size:7px; letter-spacing:.1em; text-transform:uppercase; background:var(--success-500); color:#fff; border-radius:9999px; padding:2px 5px; font-weight:700; }
 
-  /* miniaturas de cada estilo */
-  .m { width:62px; border-radius:3px; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.15); background:#fff; }
-  .m .r { padding:2px; display:grid; gap:1px; }
-  .m i { display:block; }
-  .m-receipt { background:#fffdf7; padding:3px; font-family:var(--mono); font-size:3px; color:var(--gray-700); }
-  .m-receipt .l { height:1px; background:var(--gray-300); margin:2px 0; }
-  .m-receipt .g { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; }
-  .m-receipt .g i { height:4px; border:1px solid var(--gray-300); }
-  .m-receipt .g i.p { background:var(--success-500); border-color:var(--success-500); }
-  .m-carnet .hd { background:var(--brand-500); height:12px; }
+  .m { width:66px; border-radius:3px; overflow:hidden; background:#fff; box-shadow:0 1px 3px rgba(16,24,40,.2); }
+  .m .l { height:1px; background:var(--gray-200); }
+
+  .m-recibo { background:#fffdf7; padding:3px; }
+  .m-recibo .t { height:1.5px; width:70%; background:var(--gray-700); margin-bottom:2px; }
+  .m-recibo .d { height:1px; background:var(--gray-300); margin:2px 0; }
+  .m-recibo .g { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; }
+  .m-recibo .g i { height:3px; border:0.5px solid var(--gray-300); }
+  .m-recibo .g i.p { background:var(--success-500); border-color:var(--success-500); }
+
+  .m-carnet .hd { background:var(--brand-500); height:9px; }
   .m-carnet .g { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; padding:2px; }
-  .m-carnet .g i { aspect-ratio:1; border-radius:9999px; border:1px solid var(--brand-100); }
+  .m-carnet .g i { aspect-ratio:1; border-radius:9999px; border:0.5px solid var(--brand-100); }
   .m-carnet .g i.p { background:var(--success-500); border-color:var(--success-500); }
+
   .m-banca { background:var(--ink); padding:3px; }
-  .m-banca .a { height:2px; width:60%; background:#fff; border-radius:1px; }
-  .m-banca .b { height:6px; width:80%; background:#fff; border-radius:1px; margin-top:3px; }
-  .m-banca .c { height:2px; border-radius:1px; background:rgba(255,255,255,.25); margin-top:3px; }
-  .m-banca .c span { display:block; height:2px; width:25%; background:var(--success-500); border-radius:1px; }
+  .m-banca .a { height:1.5px; width:60%; background:#fff; }
+  .m-banca .b { height:5px; width:80%; background:#fff; margin-top:2px; }
+  .m-banca .c { height:1.5px; background:rgba(255,255,255,.25); margin-top:2px; }
+  .m-banca .c span { display:block; height:1.5px; width:25%; background:var(--success-500); }
+  .m-banca .d { display:flex; gap:1px; margin-top:2px; }
+  .m-banca .d i { width:3px; height:3px; background:rgba(255,255,255,.25); }
+  .m-banca .d i.p { background:var(--success-500); }
+
   .m-afiche { background:linear-gradient(150deg, var(--orange-500), var(--pink) 60%, var(--purple)); padding:3px; }
-  .m-afiche .a { width:14px; height:14px; border-radius:9999px; border:2px solid #fff; }
-  .m-afiche .b { height:2px; width:70%; background:#fff; border-radius:1px; margin-top:3px; }
-  .m-ejecutivo { border:1px solid var(--gray-300); padding:3px; }
-  .m-ejecutivo .a { height:1px; background:var(--gray-300); }
-  .m-ejecutivo .g { display:grid; grid-template-columns:repeat(10,1fr); gap:1px; margin-top:2px; }
-  .m-ejecutivo .g i { aspect-ratio:1; border:1px solid var(--gray-200); }
+  .m-afiche .r { width:11px; height:11px; border-radius:9999px; border:1.5px solid #fff; }
+  .m-afiche .b { height:1.5px; width:80%; background:#fff; margin-top:2px; }
+  .m-afiche .f { display:flex; gap:1px; margin-top:2px; }
+  .m-afiche .f i { flex:1; height:2.5px; background:rgba(255,255,255,.3); }
+  .m-afiche .f i.p { background:#fff; }
+
+  .m-ejecutivo { border:0.5px solid var(--gray-300); padding:3px; }
+  .m-ejecutivo .a { height:1px; background:var(--gray-400); }
+  .m-ejecutivo .b { height:3px; width:40%; background:var(--gray-900); margin-top:2px; }
+  .m-ejecutivo .g { display:grid; grid-template-columns:repeat(10,1fr); gap:0.5px; margin-top:2px; }
+  .m-ejecutivo .g i { aspect-ratio:1; border:0.5px solid var(--gray-200); }
   .m-ejecutivo .g i.p { background:var(--success-500); border-color:var(--success-500); }
 
-  .preview { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:16px; align-self:start; }
-  .preview h3 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 12px; }
-  .preview .stage { background:var(--gray-100); border-radius:8px; padding:14px; display:grid; place-items:center; }
-  .preview .stage img, .preview .stage .card { width:180px; }
-  .preview .note { font-size:12px; line-height:18px; color:var(--gray-500); margin:12px 0 0; }
-  .actions { display:flex; gap:8px; margin-top:16px; }
+  .m-estado { border:0.5px solid var(--gray-300); padding:4px; }
+  .m-estado .a { height:2px; background:var(--gray-900); }
+  .m-estado .b { height:1px; width:45%; background:var(--gray-400); margin-top:3px; }
+  .m-estado .t { display:grid; gap:2px; margin-top:4px; }
+  .m-estado .t i { height:1.5px; background:var(--gray-200); }
+  .m-estado .t i.d { background:var(--error-600); }
+  .m-estado .t i.s { background:var(--gray-900); width:38%; justify-self:end; }
+
+  .m-corp .hd { background:var(--brand-950); height:13px; }
+  .m-corp .fg { display:grid; grid-template-columns:repeat(3,1fr); border-bottom:0.5px solid var(--gray-200); }
+  .m-corp .fg i { height:11px; border-right:0.5px solid var(--gray-200); }
+  .m-corp .bar { display:flex; gap:1px; padding:4px; }
+  .m-corp .bar i { flex:1; height:4px; background:var(--gray-200); }
+  .m-corp .bar i.p { background:var(--brand-800); }
+
+  .m-libro { border-left:2px solid var(--brand-800); padding:4px; }
+  .m-libro .a { height:1.5px; background:var(--gray-900); }
+  .m-libro .g { display:grid; grid-template-columns:repeat(6,1fr); gap:1px; margin-top:4px; }
+  .m-libro .g i { height:5px; border:0.5px solid var(--gray-200); }
+  .m-libro .g i.p { background:var(--brand-800); border-color:var(--brand-800); }
+  .m-libro .g i.l { border-color:var(--error-600); }
+
+  .m-edit { border:0.5px solid var(--gray-200); padding:4px; }
+  .m-edit .a { height:1.5px; background:var(--gray-900); }
+  .m-edit .b { height:7px; width:60%; background:var(--gray-900); margin-top:4px; }
+  .m-edit .c { height:1px; width:80%; background:var(--gray-300); margin-top:3px; }
+  .m-edit .k { display:flex; gap:1px; margin-top:4px; }
+  .m-edit .k i { flex:1; height:4px; background:var(--gray-200); }
+  .m-edit .k i.p { background:var(--gray-900); }
+
+  .m-comp { border:0.5px solid var(--gray-300); }
+  .m-comp .bd { height:3px; background:var(--brand-800); }
+  .m-comp .in { padding:3px; }
+  .m-comp .a { height:2px; width:50%; background:var(--gray-900); }
+  .m-comp .g { display:grid; grid-template-columns:repeat(10,1fr); gap:0.5px; margin-top:3px; }
+  .m-comp .g i { aspect-ratio:1; border:0.5px solid var(--gray-300); }
+  .m-comp .g i.p { background:var(--brand-800); border-color:var(--brand-800); }
+  .m-comp .g i.l { border-color:var(--error-600); }
+
+  .actions { display:flex; gap:8px; margin-top:18px; align-items:center; }
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:13px; font-weight:500; border-radius:8px; padding:9px 14px; border:1px solid transparent; cursor:pointer; font-family:inherit; }
   .btn-primary { background:var(--brand-500); color:#fff; }
   .btn-primary:hover { background:var(--brand-600); }
   .btn-outline { background:#fff; border-color:var(--gray-300); color:var(--gray-700); }
   .btn:focus-visible { outline:none; box-shadow:var(--focus-ring); }
-  .save-note { font-size:11px; color:var(--gray-400); margin-top:10px; }
+  .save-note { font-size:11px; color:var(--gray-400); margin:8px 0 0; }
 
-  /* tarjeta dentro de la vista previa */
-  .pv { width:180px; border-radius:6px; overflow:hidden; background:#fff; box-shadow:0 1px 3px rgba(16,24,40,.16); }
-  .pv .band { background:var(--brand-500); height:26px; }
-  .pv .row { padding:5px 6px; display:grid; gap:3px; }
-  .pv .row b { display:block; height:2px; background:var(--gray-400); border-radius:1px; }
-  .pv .row b.w60 { width:60%; }
-  .pv .g { display:grid; grid-template-columns:repeat(5,1fr); gap:2px; padding:4px 6px 8px; }
-  .pv .g i { aspect-ratio:1; border-radius:9999px; border:1px solid var(--brand-100); display:block; }
+  .preview { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:16px; align-self:start; }
+  .preview h3 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 12px; }
+  .stage { background:var(--gray-100); border-radius:8px; padding:16px; display:grid; place-items:center; }
+  .pv { width:180px; background:#fff; border:1px solid var(--gray-300); padding:9px; }
+  .pv .a { height:1px; background:var(--gray-400); }
+  .pv .b { height:4px; width:44%; background:var(--gray-900); margin-top:5px; }
+  .pv .c { height:1px; width:60%; background:var(--gray-300); margin-top:3px; }
+  .pv .g { display:grid; grid-template-columns:repeat(10,1fr); gap:1px; margin-top:6px; }
+  .pv .g i { aspect-ratio:1; border:0.5px solid var(--gray-200); }
   .pv .g i.p { background:var(--success-500); border-color:var(--success-500); }
-  .pv .f { display:flex; justify-content:space-between; padding:5px 6px; border-top:1px solid var(--gray-200); }
-  .pv .f b { height:2px; width:22px; background:var(--gray-500); border-radius:1px; display:block; }
+  .pv .f { display:flex; justify-content:space-between; margin-top:6px; padding-top:4px; border-top:1px solid var(--gray-200); }
+  .pv .f b { height:2px; width:26px; background:var(--gray-500); }
+  .note { font-size:12px; line-height:18px; color:var(--gray-500); margin:12px 0 0; }
 
-  .footnote { display:flex; gap:16px; margin-top:20px; font-size:12px; color:var(--gray-500); }
-  .footnote span { display:inline-flex; align-items:center; gap:6px; }
-  .footnote i { width:8px; height:8px; border-radius:9999px; background:var(--warning-600); display:block; }
+  .footnote { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:18px; font-size:12px; color:var(--gray-500); max-width:1000px; }
+  .footnote span { display:inline-flex; align-items:flex-start; gap:6px; }
+  .footnote i { width:8px; height:8px; border-radius:9999px; background:var(--warning-600); display:block; margin-top:4px; flex:0 0 8px; }
 </style>
 </head>
 <body>
   <header class="page">
-    <span class="tag">Propuesta de ubicación</span>
-    <h1>Selector de estilo en Configuración</h1>
-    <p>La cartilla se elige una vez y queda guardada para el socio. El selector vive como pestaña dentro de Configuración, junto a las que ya existen, y muestra una vista previa real antes de compartir.</p>
+    <span class="tag">Propuesta de ubicación · actualizada a 10 plantillas</span>
+    <h1>Selector de plantilla en Configuración</h1>
+    <p>El socio elige una vez y queda guardada. Con diez opciones, el selector se agrupa en expresivas y profesionales, marca la que está en uso y muestra una vista previa antes de compartir.</p>
   </header>
 
   <div class="shell">
@@ -134,86 +186,137 @@
 
     <div class="body">
       <div>
-        <div class="section-head">
-          <h2>Estilo de cartilla</h2>
-          <span>5 disponibles</span>
+        <div class="head-row">
+          <h2>Plantilla de cartilla</h2>
+          <span>10 disponibles</span>
         </div>
-        <p class="section-sub">Elegí cómo se ve la cartilla que compartís con tus clientes por WhatsApp.</p>
+        <p class="sub">Elegí cómo se ve la cartilla que compartís con tus clientes por WhatsApp.</p>
 
-        <div class="options" role="radiogroup" aria-label="Estilo de cartilla">
+        <div class="group-label"><h3>Expresivas</h3><i></i></div>
+        <div class="options" role="radiogroup" aria-label="Plantillas expresivas">
           <button class="option" role="radio" aria-checked="false" type="button">
             <span class="prev">
-              <span class="m m-receipt">
-                <i style="height:2px;width:70%;background:#1d2939"></i>
-                <span class="l"></span>
-                <span class="g">
-                  <i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i>
-                  <i></i><i></i><i></i><i></i><i></i>
-                  <i></i><i></i><i></i><i></i><i></i>
-                </span>
+              <span class="m m-recibo">
+                <span class="t"></span><span class="d"></span>
+                <span class="g"><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
               </span>
             </span>
             <span class="name"><span class="radio"></span>Recibo</span>
-            <span class="hint">Boleta con renglones punteados</span>
+            <span class="hint">Comprobante con renglones</span>
           </button>
 
-          <button class="option selected" role="radio" aria-checked="true" type="button">
+          <button class="option" role="radio" aria-checked="false" type="button">
             <span class="prev">
               <span class="m m-carnet">
                 <span class="hd"></span>
-                <span class="g">
-                  <i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i>
-                  <i></i><i></i><i></i><i></i><i></i>
-                  <i></i><i></i><i></i><i></i><i></i>
-                </span>
+                <span class="g"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
               </span>
             </span>
             <span class="name"><span class="radio"></span>Carnet</span>
-            <span class="hint">Sellos por cada cuota</span>
+            <span class="hint">Sellos por cuota</span>
           </button>
 
           <button class="option" role="radio" aria-checked="false" type="button">
             <span class="prev">
               <span class="m m-banca">
-                <span class="a"></span>
-                <span class="b"></span>
+                <span class="a"></span><span class="b"></span>
                 <span class="c"><span></span></span>
+                <span class="d"><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
               </span>
             </span>
             <span class="name"><span class="radio"></span>Banca</span>
-            <span class="hint">Oscuro, saldo en grande</span>
+            <span class="hint">Oscura, saldo grande</span>
           </button>
 
           <button class="option" role="radio" aria-checked="false" type="button">
             <span class="prev">
               <span class="m m-afiche">
-                <span class="a"></span>
-                <span class="b"></span>
+                <span class="r"></span><span class="b"></span>
+                <span class="f"><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i></span>
               </span>
             </span>
             <span class="name"><span class="radio"></span>Afiche</span>
             <span class="hint">Color pleno y porcentaje</span>
           </button>
 
-          <button class="option" role="radio" aria-checked="false" type="button">
+          <button class="option selected" role="radio" aria-checked="true" type="button">
+            <span class="badge">En uso</span>
             <span class="prev">
               <span class="m m-ejecutivo">
-                <span class="a"></span>
-                <span class="g">
-                  <i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i>
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                </span>
+                <span class="a"></span><span class="b"></span>
+                <span class="g"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
               </span>
             </span>
             <span class="name"><span class="radio"></span>Ejecutivo</span>
-            <span class="hint">Claro, las 30 cuotas completas</span>
+            <span class="hint">Clara, las 30 cuotas</span>
+          </button>
+        </div>
+
+        <div class="group-label"><h3>Profesionales</h3><i></i></div>
+        <div class="options" role="radiogroup" aria-label="Plantillas profesionales">
+          <button class="option" role="radio" aria-checked="false" type="button">
+            <span class="prev">
+              <span class="m m-estado">
+                <span class="a"></span><span class="b"></span>
+                <span class="t"><i></i><i></i><i class="d"></i><i class="d"></i><i class="s"></i><i class="s"></i></span>
+              </span>
+            </span>
+            <span class="name"><span class="radio"></span>Estado de cuenta</span>
+            <span class="hint">Folio y tabla de cuotas</span>
+          </button>
+
+          <button class="option" role="radio" aria-checked="false" type="button">
+            <span class="prev">
+              <span class="m m-corp">
+                <span class="hd"></span>
+                <span class="fg"><i></i><i></i><i></i></span>
+                <span class="bar"><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </span>
+            </span>
+            <span class="name"><span class="radio"></span>Corporativa</span>
+            <span class="hint">Azul institucional</span>
+          </button>
+
+          <button class="option" role="radio" aria-checked="false" type="button">
+            <span class="prev">
+              <span class="m m-libro">
+                <span class="a"></span>
+                <span class="g"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="l"></i><i class="l"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </span>
+            </span>
+            <span class="name"><span class="radio"></span>Libro mayor</span>
+            <span class="hint">Retícula contable</span>
+          </button>
+
+          <button class="option" role="radio" aria-checked="false" type="button">
+            <span class="prev">
+              <span class="m m-edit">
+                <span class="a"></span><span class="b"></span><span class="c"></span>
+                <span class="k"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i></span>
+              </span>
+            </span>
+            <span class="name"><span class="radio"></span>Editorial</span>
+            <span class="hint">Aire y una sola cifra</span>
+          </button>
+
+          <button class="option" role="radio" aria-checked="false" type="button">
+            <span class="prev">
+              <span class="m m-comp">
+                <span class="bd"></span>
+                <span class="in">
+                  <span class="a"></span>
+                  <span class="g"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="l"></i><i class="l"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </span>
+              </span>
+            </span>
+            <span class="name"><span class="radio"></span>Comprobante</span>
+            <span class="hint">Código de verificación</span>
           </button>
         </div>
 
         <div class="actions">
-          <button class="btn btn-primary" type="button">Guardar estilo</button>
-          <button class="btn btn-outline" type="button">Cambiar</button>
+          <button class="btn btn-primary" type="button">Guardar plantilla</button>
+          <button class="btn btn-outline" type="button">Compartir una prueba</button>
         </div>
         <p class="save-note">El cambio aplica a la próxima cartilla que compartas. Las ya enviadas no se modifican.</p>
       </div>
@@ -222,24 +325,18 @@
         <h3>Vista previa</h3>
         <div class="stage">
           <div class="pv">
-            <div class="band"></div>
-            <div class="row">
-              <b class="w60"></b>
-              <b style="width:80%"></b>
-              <b style="width:45%;background:var(--gray-300)"></b>
-            </div>
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="c"></div>
             <div class="g">
-              <i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i>
-              <i class="p"></i><i class="p"></i><i></i><i></i><i></i>
-              <i></i><i></i><i></i><i></i><i></i>
-              <i></i><i></i><i></i><i></i><i></i>
-              <i></i><i></i><i></i><i></i><i></i>
-              <i></i><i></i><i></i><i></i><i></i>
+              <i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
             <div class="f"><b></b><b></b><b></b></div>
           </div>
         </div>
-        <p class="note">La vista previa usa los datos de tu cartilla real, no un ejemplo genérico.</p>
+        <p class="note">La vista previa usa los datos de tu cartilla real, no un ejemplo genérico. Cambia al instante al tocar otra plantilla.</p>
         <div class="actions">
           <button class="btn btn-outline" type="button">Compartir esta cartilla</button>
         </div>
@@ -248,8 +345,9 @@
   </div>
 
   <div class="footnote">
-    <span><i></i>Decisión abierta: pestaña dentro de Configuración, o sección propia en un ajuste del socio.</span>
-    <span><i></i>Los permisos de sub-socio y agente no cambian: ellos siguen compartiendo la cartilla del crédito.</span>
+    <span><i></i>Decisión abierta: pestaña dentro de Configuración, o sección propia en un ajuste del socio. Hoy Configuración es administración de agentes.</span>
+    <span><i></i>Diez opciones en una grilla de cinco por fila: en móvil pasan a dos columnas con scroll, sin perder la vista previa.</span>
+    <span><i></i>El agente que comparte la cartilla de un crédito usa la plantilla del socio, no una propia.</span>
   </div>
 </body>
 </html>
