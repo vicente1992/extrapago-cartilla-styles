@@ -1,0 +1,83 @@
+{
+  "title": "Cartilla de pago · 10 estilos",
+  "brief": "Propuesta de diseño para el issue #169: diez estilos de cartilla compartible para el socio (cinco expresivos y cinco profesionales) más el selector dentro de Configuración.",
+  "artboards": [
+    {
+      "file": "01-recibo.html",
+      "title": "1 · Recibo de caja",
+      "tradeoff": "Máxima confianza de comprobante; se siente antiguo y ocupa más ancho",
+      "width": 1200,
+      "height": 1046
+    },
+    {
+      "file": "02-carnet.html",
+      "title": "2 · Carnet de sellos",
+      "tradeoff": "El avance se siente propio y coleccionable; gasta altura y con 60 cuotas se densifica",
+      "width": 1200,
+      "height": 1225
+    },
+    {
+      "file": "03-banca.html",
+      "title": "3 · Banca nocturna",
+      "tradeoff": "Saldo inconfundible y tono premium; pierde el detalle cuota por cuota y gasta tinta al imprimir",
+      "width": 1200,
+      "height": 954
+    },
+    {
+      "file": "04-afiche.html",
+      "title": "4 · Afiche de avance",
+      "tradeoff": "El más llamativo en el chat; el menos preciso para auditar y pierde todo en blanco y negro",
+      "width": 1200,
+      "height": 915
+    },
+    {
+      "file": "05-ejecutivo.html",
+      "title": "5 · Ejecutivo claro",
+      "tradeoff": "Las 30 cuotas completas y máxima legibilidad; no emociona y no se percibe como novedad",
+      "width": 1200,
+      "height": 974
+    },
+    {
+      "file": "07-estado-cuenta.html",
+      "title": "6 · Estado de cuenta",
+      "tradeoff": "El registro más formal y verificable; en miniatura se lee como un PDF",
+      "width": 1200,
+      "height": 1005
+    },
+    {
+      "file": "08-corporativa.html",
+      "title": "7 · Corporativa",
+      "tradeoff": "Transmite solidez y usa el azul de marca; se parece a una tarjeta bancaria genérica",
+      "width": 1200,
+      "height": 937
+    },
+    {
+      "file": "09-libro-mayor.html",
+      "title": "8 · Libro mayor",
+      "tradeoff": "Credibilidad contable y escala a 60 cuotas; el más técnico y sin color de marca",
+      "width": 1200,
+      "height": 989
+    },
+    {
+      "file": "10-editorial.html",
+      "title": "9 · Editorial",
+      "tradeoff": "Jerarquía impecable y diseño que no se cansa; sin número por cuota y muy blanco",
+      "width": 1200,
+      "height": 968
+    },
+    {
+      "file": "11-comprobante.html",
+      "title": "10 · Comprobante verificable",
+      "tradeoff": "Documento, código de verificación y sello de estado; exige una verificación real detrás",
+      "width": 1200,
+      "height": 1069
+    },
+    {
+      "file": "06-selector.html",
+      "title": "Selector en Configuración",
+      "tradeoff": "Muestra las 5 opciones con vista previa real; agrega una pestaña a una pantalla de administración",
+      "width": 1200,
+      "height": 886
+    }
+  ]
+}

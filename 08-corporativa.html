@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartilla · Estilo 7 · Corporativa</title>
+<style>
+  :root {
+    --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-300:#d0d5dd; --gray-400:#98a2b3;
+    --gray-500:#667085; --gray-700:#344054; --gray-900:#101828;
+    --navy:#161950; --navy-2:#252dae; --brand-300:#9cb9ff; --brand-500:#465fff;
+    --success-400:#32d583; --error-400:#f97066; --warning-300:#fec84b;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px; width:1200px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  header { margin-bottom:28px; max-width:780px; }
+  header .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#262e89; background:#e6e9ff; border-radius:9999px; padding:4px 12px; margin-bottom:12px; }
+  h1 { font-size:30px; line-height:38px; margin:0 0 8px; letter-spacing:-.02em; }
+  header p { font-size:14px; line-height:21px; color:var(--gray-500); margin:0; }
+  .board { display:grid; grid-template-columns:500px 1fr; gap:40px; align-items:start; }
+
+  .cartilla { width:500px; border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 20px 24px -4px rgba(16,24,40,.14), 0 8px 8px -4px rgba(16,24,40,.08); }
+
+  .head { background:var(--navy); color:#fff; padding:24px 26px 26px; position:relative; }
+  .head::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, var(--brand-500), var(--brand-300)); }
+  .lockup { display:flex; align-items:center; gap:10px; }
+  .mark { width:22px; height:22px; border:1.5px solid rgba(255,255,255,.9); border-radius:6px; position:relative; }
+  .mark::before { content:""; position:absolute; inset:5px; background:#fff; border-radius:1.5px; }
+  .lockup .word { font-size:11px; letter-spacing:.32em; text-transform:uppercase; font-weight:600; }
+  .lockup .doc { margin-left:auto; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.62); }
+  .head h2 { font-size:23px; line-height:29px; margin:18px 0 3px; font-weight:600; letter-spacing:-.02em; }
+  .head p { margin:0; font-size:12px; color:rgba(255,255,255,.7); }
+
+  .figures { display:grid; grid-template-columns:1.35fr 1fr 1fr; border-bottom:1px solid var(--gray-200); }
+  .figures div { padding:18px 20px 16px; }
+  .figures div + div { border-left:1px solid var(--gray-200); }
+  .figures dt { font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gray-400); margin:0 0 5px; }
+  .figures dd { margin:0; font-size:19px; font-weight:600; letter-spacing:-.02em; color:var(--gray-900); font-variant-numeric:tabular-nums; }
+  .figures dd small { font-size:11px; font-weight:500; color:var(--gray-400); letter-spacing:0; }
+  .figures .accent dd { color:var(--navy-2); }
+  .figures .late dd { color:#b42318; }
+
+  .progress { padding:18px 20px 4px; }
+  .progress .line { display:flex; justify-content:space-between; align-items:baseline; font-size:10px; color:var(--gray-500); margin-bottom:7px; }
+  .progress .line b { color:var(--gray-900); font-weight:600; }
+  .bars { display:flex; gap:3px; }
+  .bars i { flex:1; height:7px; border-radius:1.5px; background:var(--gray-200); display:block; }
+  .bars i.p { background:var(--navy-2); }
+  .bars i.l { background:var(--error-400); }
+
+  .facts { display:grid; grid-template-columns:1fr 1fr; padding:16px 20px 18px; gap:12px 20px; }
+  .facts div { display:grid; gap:2px; }
+  .facts dt { font-size:8.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gray-400); }
+  .facts dd { margin:0; font-size:12px; font-family:var(--mono); color:var(--gray-700); }
+
+  .foot { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; background:#f7f8ff; border-top:1px solid var(--gray-200); }
+  .foot span { font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--gray-500); }
+  .foot b { font-size:10px; letter-spacing:.06em; color:var(--navy-2); font-family:var(--mono); }
+
+  .side h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 10px; }
+  .side .block { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .side ul { margin:0; padding-left:18px; font-size:14px; line-height:22px; color:var(--gray-700); }
+  .side li + li { margin-top:4px; }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--gray-500); font-family:var(--mono); }
+  .sw i { width:18px; height:18px; border-radius:4px; border:1px solid rgba(16,24,40,.1); display:block; }
+  .thumbblock { display:flex; align-items:flex-start; gap:24px; }
+  .real { width:250px; }
+  .realscale { overflow:hidden; }
+  .cap { font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .frame { width:120px; border-radius:12px; background:#e5ddd5; padding:10px; }
+</style>
+</head>
+<body>
+  <header>
+    <span class="tag">Estilo 7 de 10</span>
+    <h1>Corporativa</h1>
+    <p>Azul institucional, logotipo, cifras tabulares y una barra segmentada de 30 cuotas. Es sobria, ejecutiva y muy legible en pantalla: la opción si el cliente quiere transmitir solidez.</p>
+  </header>
+
+  <div class="board">
+    <section aria-label="Cartilla estilo corporativa">
+      <div class="cartilla">
+        <div class="head">
+          <div class="lockup">
+            <span class="mark" aria-hidden="true"></span>
+            <span class="word">Extrapagos</span>
+            <span class="doc">Cartilla de pago</span>
+          </div>
+          <h2>Rosa Quispe Mamani</h2>
+          <p>Crédito del 12 marzo al 11 abril de 2026</p>
+        </div>
+
+        <dl class="figures">
+          <div class="accent"><dt>Saldo pendiente</dt><dd>S/ 1,150.<small>00</small></dd></div>
+          <div><dt>Cuotas</dt><dd>7<small> / 30</small></dd></div>
+          <div class="late"><dt>Atrasadas</dt><dd>2</dd></div>
+        </dl>
+
+        <div class="progress">
+          <div class="line"><span><b>7</b> cuotas pagadas de 30</span><span>23%</span></div>
+          <div class="bars" id="bars" data-total="30" data-paid="7" aria-label="30 cuotas, 7 pagadas"></div>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Monto del crédito</dt><dd>S/ 1,500.00</dd></div>
+          <div><dt>Cuota</dt><dd>S/ 50.00</dd></div>
+          <div><dt>Desembolso</dt><dd>12 mar 2026</dd></div>
+          <div><dt>Vencimiento</dt><dd>11 abr 2026</dd></div>
+        </dl>
+
+        <div class="foot">
+          <span>Total pagado</span>
+          <b>S/ 350.00</b>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="block">
+        <h2>Qué gana</h2>
+        <ul>
+          <li>Cifras tabulares alineadas: se comparan sin esfuerzo.</li>
+          <li>El azul institucional coincide con el color de marca de la app.</li>
+          <li>La barra segmentada muestra las 30 cuotas sin gastar altura.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Qué cuesta</h2>
+        <ul>
+          <li>Se parece a una tarjeta bancaria genérica: poca personalidad.</li>
+          <li>Sin el número en cada cuota no se puede discutir una cuota puntual.</li>
+          <li>El bloque oscuro pesa si el cliente imprime en papel.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Tokens</h2>
+        <div class="swatches">
+          <span class="sw"><i style="background:#161950"></i>brand-950</span>
+          <span class="sw"><i style="background:#252dae"></i>brand-800</span>
+          <span class="sw"><i style="background:#465fff"></i>brand-500</span>
+          <span class="sw"><i style="background:#32d583"></i>success-400</span>
+          <span class="sw"><i style="background:#f97066"></i>error-400</span>
+        </div>
+      </div>
+      <div class="block thumbblock">
+        <div class="real">
+          <div class="cap">Tamaño real · 250 px</div>
+          <div class="realscale" data-scale="0.5" style="width:250px"></div>
+        </div>
+        <div>
+          <div class="cap">Vista en WhatsApp</div>
+          <div class="frame">
+            <div class="realscale" data-scale="0.2" style="width:100px;border-radius:6px;box-shadow:0 1px 3px rgba(16,24,40,.3)"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const host = document.getElementById('bars');
+      const total = Number(host.dataset.total);
+      const paid = Number(host.dataset.paid);
+      for (let index = 1; index <= total; index += 1) {
+        const bar = document.createElement('i');
+        if (index <= paid) bar.className = 'p';
+        else if (index <= paid + 2) bar.className = 'l';
+        host.appendChild(bar);
+      }
+
+      const src = document.querySelector('.cartilla');
+      document.querySelectorAll('.realscale').forEach(function (hostEl) {
+        const scale = Number(hostEl.dataset.scale);
+        const clone = src.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
+        clone.style.transformOrigin = 'top left';
+        clone.style.transform = 'scale(' + scale + ')';
+        hostEl.appendChild(clone);
+        hostEl.style.height = clone.getBoundingClientRect().height + 'px';
+      });
+    })();
+  </script>
+</body>
+</html>

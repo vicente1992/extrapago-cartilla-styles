@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartilla · Estilo 9 · Editorial</title>
+<style>
+  :root {
+    --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-300:#d0d5dd; --gray-400:#98a2b3;
+    --gray-500:#667085; --gray-700:#344054; --gray-900:#101828;
+    --error-600:#d92d20; --brand-500:#465fff;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px; width:1200px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  header { margin-bottom:28px; max-width:780px; }
+  header .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gray-700); background:#fff; border:1px solid var(--gray-300); border-radius:9999px; padding:4px 12px; margin-bottom:12px; }
+  h1 { font-size:30px; line-height:38px; margin:0 0 8px; letter-spacing:-.02em; }
+  header p { font-size:14px; line-height:21px; color:var(--gray-500); margin:0; }
+  .board { display:grid; grid-template-columns:500px 1fr; gap:40px; align-items:start; }
+
+  .cartilla { width:500px; background:#fff; padding:34px 34px 28px; border:1px solid var(--gray-200); }
+
+  .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--gray-900); }
+  .top .brand { font-size:10px; letter-spacing:.34em; text-transform:uppercase; font-weight:600; }
+  .top .kind { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--gray-400); }
+
+  .who { padding:26px 0 0; }
+  .who .label { font-size:9px; letter-spacing:.24em; text-transform:uppercase; color:var(--gray-400); }
+  .who h2 { font-size:26px; line-height:32px; margin:8px 0 0; font-weight:300; letter-spacing:-.03em; }
+  .who h2 b { font-weight:600; }
+
+  .figure { padding:26px 0 22px; display:flex; align-items:flex-end; justify-content:space-between; border-bottom:1px solid var(--gray-200); }
+  .figure .value { font-size:52px; line-height:52px; font-weight:300; letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
+  .figure .value sup { font-size:16px; font-weight:500; letter-spacing:0; color:var(--gray-400); vertical-align:super; }
+  .figure .side-note { text-align:right; padding-bottom:6px; }
+  .figure .side-note span { display:block; font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--gray-400); }
+  .figure .side-note b { font-size:13px; font-weight:600; letter-spacing:-.01em; }
+  .figure .side-note .late { color:var(--error-600); }
+
+  .ticks { display:flex; gap:3px; padding:22px 0 8px; }
+  .ticks i { flex:1; height:14px; background:var(--gray-200); display:block; border-radius:1px; }
+  .ticks i.p { background:var(--gray-900); }
+  .ticks i.l { background:var(--error-600); }
+  .ticks-legend { display:flex; justify-content:space-between; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--gray-400); padding-bottom:22px; border-bottom:1px solid var(--gray-200); }
+  .ticks-legend b { color:var(--gray-900); }
+
+  .foot { display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; padding-top:20px; }
+  .foot dt { font-size:8.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--gray-400); margin:0 0 4px; }
+  .foot dd { margin:0; font-size:12px; color:var(--gray-700); font-variant-numeric:tabular-nums; }
+  .foot dd.num { font-family:var(--mono); }
+
+  .side h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 10px; }
+  .side .block { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .side ul { margin:0; padding-left:18px; font-size:14px; line-height:22px; color:var(--gray-700); }
+  .side li + li { margin-top:4px; }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--gray-500); font-family:var(--mono); }
+  .sw i { width:18px; height:18px; border-radius:4px; border:1px solid rgba(16,24,40,.1); display:block; }
+  .thumbblock { display:flex; align-items:flex-start; gap:24px; }
+  .real { width:250px; }
+  .realscale { overflow:hidden; }
+  .cap { font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .frame { width:120px; border-radius:12px; background:#e5ddd5; padding:10px; }
+</style>
+</head>
+<body>
+  <header>
+    <span class="tag">Estilo 9 de 10</span>
+    <h1>Editorial</h1>
+    <p>Una sola cifra, aire y reglas de un píxel. El avance se lee como una línea de marcas, sin números de cuota. Es el más refinado y el que mejor envejece: no depende de modas ni de adornos.</p>
+  </header>
+
+  <div class="board">
+    <section aria-label="Cartilla estilo editorial">
+      <div class="cartilla">
+        <div class="top">
+          <span class="brand">Extrapagos</span>
+          <span class="kind">Cartilla de pago</span>
+        </div>
+
+        <div class="who">
+          <div class="label">Titular del crédito</div>
+          <h2>Rosa <b>Quispe Mamani</b></h2>
+        </div>
+
+        <div class="figure">
+          <div class="value">S/ 1,150<sup>.00</sup></div>
+          <div class="side-note">
+            <span>Cuotas atrasadas</span>
+            <b class="late">2</b>
+            <span style="margin-top:8px">Pagadas</span>
+            <b>7 de 30</b>
+          </div>
+        </div>
+
+        <div class="ticks" id="ticks" data-total="30" data-paid="7" aria-label="30 cuotas, 7 pagadas, 2 atrasadas"></div>
+        <div class="ticks-legend">
+          <span>Avance del crédito</span>
+          <span><b>23%</b> pagado</span>
+        </div>
+
+        <dl class="foot">
+          <div><dt>Crédito</dt><dd class="num">S/ 1,500.00</dd></div>
+          <div><dt>Cuota</dt><dd class="num">S/ 50.00 diarios</dd></div>
+          <div><dt>Pagado</dt><dd class="num">S/ 350.00</dd></div>
+          <div><dt>Inicio</dt><dd>12 marzo 2026</dd></div>
+          <div><dt>Vencimiento</dt><dd>11 abril 2026</dd></div>
+          <div><dt>Saldo</dt><dd class="num">S/ 1,150.00</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="block">
+        <h2>Qué gana</h2>
+        <ul>
+          <li>La jerarquía es clarísima: el saldo es lo único que compite por atención.</li>
+          <li>Sin marcos ni rellenos, se ve limpio a cualquier tamaño y en cualquier papel.</li>
+          <li>Es el que menos se cansa: si el socio lo usa un año, sigue viéndose bien.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Qué cuesta</h2>
+        <ul>
+          <li>Las marcas sin número no permiten reclamar una cuota concreta.</li>
+          <li>Tanto blanco puede leerse como inacabado, no como deliberado.</li>
+          <li>El peso liviano del número pierde contraste en pantallas de gama baja.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Tokens</h2>
+        <div class="swatches">
+          <span class="sw"><i style="background:#ffffff"></i>white</span>
+          <span class="sw"><i style="background:#101828"></i>gray-900</span>
+          <span class="sw"><i style="background:#e4e7ec"></i>gray-200</span>
+          <span class="sw"><i style="background:#98a2b3"></i>gray-400</span>
+          <span class="sw"><i style="background:#d92d20"></i>error-600</span>
+        </div>
+      </div>
+      <div class="block thumbblock">
+        <div class="real">
+          <div class="cap">Tamaño real · 250 px</div>
+          <div class="realscale" data-scale="0.5" style="width:250px"></div>
+        </div>
+        <div>
+          <div class="cap">Vista en WhatsApp</div>
+          <div class="frame">
+            <div class="realscale" data-scale="0.2" style="width:100px;border-radius:3px;box-shadow:0 1px 3px rgba(16,24,40,.2)"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const host = document.getElementById('ticks');
+      const total = Number(host.dataset.total);
+      const paid = Number(host.dataset.paid);
+      for (let index = 1; index <= total; index += 1) {
+        const tick = document.createElement('i');
+        if (index <= paid) tick.className = 'p';
+        else if (index <= paid + 2) tick.className = 'l';
+        host.appendChild(tick);
+      }
+
+      const src = document.querySelector('.cartilla');
+      document.querySelectorAll('.realscale').forEach(function (hostEl) {
+        const scale = Number(hostEl.dataset.scale);
+        const clone = src.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
+        clone.style.transformOrigin = 'top left';
+        clone.style.transform = 'scale(' + scale + ')';
+        hostEl.appendChild(clone);
+        hostEl.style.height = clone.getBoundingClientRect().height + 'px';
+      });
+    })();
+  </script>
+</body>
+</html>

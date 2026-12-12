@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartilla · Estilo 6 · Estado de cuenta</title>
+<style>
+  :root {
+    --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-300:#d0d5dd; --gray-400:#98a2b3;
+    --gray-500:#667085; --gray-600:#475467; --gray-700:#344054; --gray-800:#1d2939; --gray-900:#101828;
+    --success-700:#027a48; --error-600:#d92d20;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px; width:1200px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  header { margin-bottom:28px; max-width:780px; }
+  header .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gray-700); background:#fff; border:1px solid var(--gray-300); border-radius:9999px; padding:4px 12px; margin-bottom:12px; }
+  h1 { font-size:30px; line-height:38px; margin:0 0 8px; font-family:var(--serif); font-weight:400; letter-spacing:-.01em; }
+  header p { font-size:14px; line-height:21px; color:var(--gray-500); margin:0; }
+  .board { display:grid; grid-template-columns:500px 1fr; gap:40px; align-items:start; }
+
+  .cartilla { width:500px; background:#fff; border:1px solid var(--gray-300); padding:28px 30px 22px; font-family:var(--sans); }
+
+  .doc-head { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:10px; border-bottom:2px solid var(--gray-900); }
+  .doc-head .brand { font-family:var(--serif); font-size:15px; letter-spacing:.3em; text-transform:uppercase; }
+  .doc-head .kind { font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--gray-500); margin-top:5px; }
+  .doc-head .ref { text-align:right; font-size:10px; line-height:16px; color:var(--gray-500); }
+  .doc-head .ref b { display:block; font-family:var(--mono); font-size:11px; color:var(--gray-900); font-weight:600; letter-spacing:.02em; }
+
+  .parties { display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; padding:16px 0 14px; border-bottom:1px solid var(--gray-200); }
+  .parties div { display:grid; gap:2px; }
+  .parties dt { font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gray-400); }
+  .parties dd { margin:0; font-size:12.5px; color:var(--gray-900); }
+
+  table.ledger { width:100%; border-collapse:collapse; margin-top:6px; }
+  table.ledger caption { text-align:left; font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gray-400); padding:12px 0 6px; }
+  table.ledger th { font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gray-500); font-weight:600; text-align:left; padding:6px 0; border-bottom:1px solid var(--gray-300); }
+  table.ledger th.n, table.ledger td.n { text-align:right; font-family:var(--mono); }
+  table.ledger td { font-size:11.5px; color:var(--gray-700); padding:6px 0; border-bottom:1px solid var(--gray-100); }
+  table.ledger td.id { font-family:var(--mono); color:var(--gray-400); }
+  table.ledger td.ok { color:var(--success-700); }
+  table.ledger td.due { color:var(--error-600); font-weight:600; }
+  table.ledger tr.more td { border-bottom:1px solid var(--gray-300); color:var(--gray-400); font-style:italic; }
+
+  .summary { display:flex; justify-content:flex-end; margin-top:14px; }
+  .summary table { border-collapse:collapse; min-width:230px; }
+  .summary td { font-size:11.5px; padding:5px 0; color:var(--gray-500); }
+  .summary td.n { text-align:right; font-family:var(--mono); color:var(--gray-800); padding-left:24px; }
+  .summary tr.total td { border-top:1px solid var(--gray-900); padding-top:8px; color:var(--gray-900); font-weight:600; font-size:13px; }
+  .summary tr.total td.n { font-size:13px; color:var(--gray-900); }
+
+  .seal-row { display:flex; justify-content:space-between; align-items:flex-end; margin-top:16px; padding-top:12px; border-top:1px solid var(--gray-200); }
+  .seal-row p { margin:0; font-size:8.5px; line-height:13px; color:var(--gray-400); max-width:250px; }
+  .seal-row .status { font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--error-600); border:1px solid var(--error-600); padding:4px 8px; }
+
+  .side h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 10px; }
+  .side .block { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .side ul { margin:0; padding-left:18px; font-size:14px; line-height:22px; color:var(--gray-700); }
+  .side li + li { margin-top:4px; }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--gray-500); font-family:var(--mono); }
+  .sw i { width:18px; height:18px; border-radius:4px; border:1px solid rgba(16,24,40,.1); display:block; }
+  .thumbblock { display:flex; align-items:flex-start; gap:24px; }
+  .real { width:250px; }
+  .realscale { overflow:hidden; }
+  .cap { font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .frame { width:120px; border-radius:12px; background:#e5ddd5; padding:10px; }
+</style>
+</head>
+<body>
+  <header>
+    <span class="tag">Estilo 6 de 10</span>
+    <h1>Estado de cuenta</h1>
+    <p>La cartilla como documento formal: serif para la identidad, folio, tabla de cuotas con vencimiento y montos, y totales alineados a la derecha. Es lo que un cliente esperaría recibir de una financiera.</p>
+  </header>
+
+  <div class="board">
+    <section aria-label="Cartilla estilo estado de cuenta">
+      <div class="cartilla">
+        <div class="doc-head">
+          <div>
+            <div class="brand">Extrapagos</div>
+            <div class="kind">Estado de cuenta · Cartilla de pago</div>
+          </div>
+          <div class="ref">
+            <b>N° 0169-0030</b>
+            Emitido 14 marzo 2026
+          </div>
+        </div>
+
+        <dl class="parties">
+          <div><dt>Cliente</dt><dd>Rosa Quispe Mamani</dd></div>
+          <div><dt>Monto original</dt><dd>S/ 1,500.00</dd></div>
+          <div><dt>Fecha de desembolso</dt><dd>12 marzo 2026</dd></div>
+          <div><dt>Vencimiento final</dt><dd>11 abril 2026</dd></div>
+        </dl>
+
+        <table class="ledger">
+          <caption>Detalle de cuotas</caption>
+          <thead>
+            <tr><th>Cuota</th><th>Vence</th><th class="n">Monto</th><th class="n">Estado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="id">07</td><td>18 mar 2026</td><td class="n">S/ 50.00</td><td class="n ok">Pagada</td></tr>
+            <tr><td class="id">08</td><td>19 mar 2026</td><td class="n">S/ 50.00</td><td class="n ok">Pagada</td></tr>
+            <tr><td class="id">09</td><td>20 mar 2026</td><td class="n">S/ 50.00</td><td class="n due">Atrasada</td></tr>
+            <tr><td class="id">10</td><td>21 mar 2026</td><td class="n">S/ 50.00</td><td class="n due">Atrasada</td></tr>
+            <tr class="more"><td colspan="4">y 20 cuotas programadas hasta el 11 abril 2026</td></tr>
+          </tbody>
+        </table>
+
+        <div class="summary">
+          <table>
+            <tr><td>Monto total</td><td class="n">S/ 1,500.00</td></tr>
+            <tr><td>Cuotas pagadas (7)</td><td class="n">S/ 350.00</td></tr>
+            <tr><td>Cuotas atrasadas (2)</td><td class="n">S/ 100.00</td></tr>
+            <tr class="total"><td>Saldo pendiente</td><td class="n">S/ 1,150.00</td></tr>
+          </table>
+        </div>
+
+        <div class="seal-row">
+          <p>Documento informativo generado automáticamente. No constituye comprobante de pago ni título valor.</p>
+          <span class="status">2 cuotas atrasadas</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="block">
+        <h2>Qué gana</h2>
+        <ul>
+          <li>Es el registro más formal de los diez: folio, fechas y estados por cuota.</li>
+          <li>Sirve para reclamar o conciliar: cada fila es verificable.</li>
+          <li>La serif y las mayúsculas espaciadas dan tono institucional sin costo.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Qué cuesta</h2>
+        <ul>
+          <li>En miniatura se lee como un PDF: poco atractivo en la conversación.</li>
+          <li>La tabla ocupa una fila por cuota: hay que resumir cuando son 60.</li>
+          <li>Necesita datos que hoy no se dibujan (folio, vencimiento por cuota).</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Tokens</h2>
+        <div class="swatches">
+          <span class="sw"><i style="background:#ffffff"></i>white</span>
+          <span class="sw"><i style="background:#101828"></i>gray-900</span>
+          <span class="sw"><i style="background:#98a2b3"></i>gray-400</span>
+          <span class="sw"><i style="background:#027a48"></i>success-700</span>
+          <span class="sw"><i style="background:#d92d20"></i>error-600</span>
+        </div>
+      </div>
+      <div class="block thumbblock">
+        <div class="real">
+          <div class="cap">Tamaño real · 250 px</div>
+          <div class="realscale" data-scale="0.5" style="width:250px"></div>
+        </div>
+        <div>
+          <div class="cap">Vista en WhatsApp</div>
+          <div class="frame">
+            <div class="realscale" data-scale="0.2" style="width:100px;border-radius:3px;box-shadow:0 1px 3px rgba(16,24,40,.2)"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const src = document.querySelector('.cartilla');
+      document.querySelectorAll('.realscale').forEach(function (host) {
+        const scale = Number(host.dataset.scale);
+        const clone = src.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
+        clone.style.transformOrigin = 'top left';
+        clone.style.transform = 'scale(' + scale + ')';
+        host.appendChild(clone);
+        host.style.height = clone.getBoundingClientRect().height + 'px';
+      });
+    })();
+  </script>
+</body>
+</html>

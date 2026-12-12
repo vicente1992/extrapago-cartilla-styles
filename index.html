@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Extrapagos · Propuesta: 5 estilos de cartilla</title>
+<title>Extrapagos · Propuesta: 10 estilos de cartilla</title>
 <style>
   :root {
     --gray-50:#f9fafb; --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-300:#d0d5dd;
@@ -16,21 +16,27 @@
   }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
-  .wrap { max-width:1180px; margin:0 auto; padding:40px 24px 80px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
 
   header.top { background:#fff; border-bottom:1px solid var(--gray-200); }
-  header.top .wrap { padding:36px 24px 30px; }
+  header.top .wrap { padding:40px 24px 34px; }
   .eyebrow { font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--brand-600); background:var(--brand-50); border-radius:9999px; padding:4px 12px; display:inline-block; margin-bottom:14px; }
   h1 { font-size:34px; line-height:42px; margin:0 0 10px; letter-spacing:-.02em; }
-  .lead { font-size:15px; line-height:24px; color:var(--gray-500); max-width:760px; margin:0; }
+  .lead { font-size:15px; line-height:24px; color:var(--gray-500); max-width:780px; margin:0; }
   .meta { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:20px; font-size:13px; color:var(--gray-500); }
   .meta b { color:var(--gray-900); font-weight:600; }
 
+  main.wrap { padding-bottom:80px; }
   .how { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:18px 22px; margin:28px 0 0; box-shadow:var(--shadow-md); }
   .how h2 { font-size:15px; margin:0 0 8px; }
   .how ol { margin:0; padding-left:20px; font-size:14px; line-height:24px; color:var(--gray-700); }
 
-  .cards { display:grid; gap:28px; margin-top:32px; }
+  .group { margin-top:44px; }
+  .group-head { margin-bottom:20px; }
+  .group-head h2 { font-size:22px; line-height:28px; margin:0 0 4px; letter-spacing:-.01em; }
+  .group-head p { margin:0; font-size:14px; color:var(--gray-500); }
+
+  .cards { display:grid; gap:24px; }
   .card { background:#fff; border:1px solid var(--gray-200); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-lg); display:grid; grid-template-columns:1fr 320px; }
   .shot { padding:20px; background:var(--gray-50); display:block; }
   .shot img { width:100%; height:auto; display:block; border-radius:8px; box-shadow:0 1px 3px rgba(16,24,40,.12); }
@@ -58,8 +64,8 @@
   <header class="top">
     <div class="wrap">
       <span class="eyebrow">Propuesta de diseño</span>
-      <h1>Cinco estilos de cartilla para compartir</h1>
-      <p class="lead">A partir del issue #169: el socio elige cómo se ve la cartilla que envía a sus clientes. Estas son cinco direcciones visuales distintas, cada una con lo que gana y lo que cuesta. La idea es elegir una y descartar el resto antes de escribir código.</p>
+      <h1>Diez estilos de cartilla para compartir</h1>
+      <p class="lead">A partir del issue #169: el socio elige cómo se ve la cartilla que envía a sus clientes. Hay dos familias: cinco direcciones expresivas y cinco profesionales. La idea es elegir una y descartar el resto antes de escribir código.</p>
       <div class="meta">
         <span>Producto: <b>Extrapagos</b></span>
         <span>Pantalla actual: <b>Cartilla de pago compartida por WhatsApp</b></span>
@@ -79,10 +85,15 @@
       </ol>
     </section>
 
-    <div class="cards">
+    <section class="group">
+      <div class="group-head">
+        <h2>Direcciones expresivas</h2>
+        <p>Pensadas para frenar el scroll y para que el cliente comparta con gusto.</p>
+      </div>
+      <div class="cards">
       <article class="card">
-        <a class="shot" href="01-recibo.html" aria-label="Abrir lámina del estilo Recibo">
-          <img src="png/01-recibo.png" alt="Lámina del estilo 1, Recibo de caja: cartilla con tipografía monoespaciada, renglones punteados y borde troquelado">
+        <a class="shot" href="01-recibo.html" aria-label="Abrir lámina del estilo Recibo de caja">
+          <img src="png/01-recibo.png" alt="Lámina del estilo 1, Recibo de caja">
         </a>
         <div class="info">
           <span class="num">Estilo 1</span>
@@ -94,10 +105,9 @@
           <a class="open" href="01-recibo.html">Ver lámina completa</a>
         </div>
       </article>
-
       <article class="card">
         <a class="shot" href="02-carnet.html" aria-label="Abrir lámina del estilo Carnet de sellos">
-          <img src="png/02-carnet.png" alt="Lámina del estilo 2, Carnet de sellos: cuotas representadas como sellos circulares, con las pagadas marcadas en verde">
+          <img src="png/02-carnet.png" alt="Lámina del estilo 2, Carnet de sellos">
         </a>
         <div class="info">
           <span class="num">Estilo 2</span>
@@ -109,10 +119,9 @@
           <a class="open" href="02-carnet.html">Ver lámina completa</a>
         </div>
       </article>
-
       <article class="card">
         <a class="shot" href="03-banca.html" aria-label="Abrir lámina del estilo Banca nocturna">
-          <img src="png/03-banca.png" alt="Lámina del estilo 3, Banca nocturna: tarjeta oscura con el saldo en tamaño grande y barra de progreso">
+          <img src="png/03-banca.png" alt="Lámina del estilo 3, Banca nocturna">
         </a>
         <div class="info">
           <span class="num">Estilo 3</span>
@@ -124,10 +133,9 @@
           <a class="open" href="03-banca.html">Ver lámina completa</a>
         </div>
       </article>
-
       <article class="card">
         <a class="shot" href="04-afiche.html" aria-label="Abrir lámina del estilo Afiche de avance">
-          <img src="png/04-afiche.png" alt="Lámina del estilo 4, Afiche de avance: tarjeta con degradado naranja a violeta y anillo de porcentaje pagado">
+          <img src="png/04-afiche.png" alt="Lámina del estilo 4, Afiche de avance">
         </a>
         <div class="info">
           <span class="num">Estilo 4</span>
@@ -139,10 +147,9 @@
           <a class="open" href="04-afiche.html">Ver lámina completa</a>
         </div>
       </article>
-
       <article class="card">
         <a class="shot" href="05-ejecutivo.html" aria-label="Abrir lámina del estilo Ejecutivo claro">
-          <img src="png/05-ejecutivo.png" alt="Lámina del estilo 5, Ejecutivo claro: tarjeta blanca con retícula de 10 por 3 que muestra las 30 cuotas">
+          <img src="png/05-ejecutivo.png" alt="Lámina del estilo 5, Ejecutivo claro">
         </a>
         <div class="info">
           <span class="num">Estilo 5</span>
@@ -154,25 +161,111 @@
           <a class="open" href="05-ejecutivo.html">Ver lámina completa</a>
         </div>
       </article>
-
+      </div>
+    </section>
+    <section class="group">
+      <div class="group-head">
+        <h2>Direcciones profesionales</h2>
+        <p>Pensadas para transmitir formalidad, orden y respaldo documental.</p>
+      </div>
+      <div class="cards">
       <article class="card">
-        <a class="shot" href="06-selector.html" aria-label="Abrir lámina del selector en Configuración">
-          <img src="png/06-selector.png" alt="Lámina del selector: pestaña Cartilla dentro de Configuración con las cinco opciones y vista previa">
+        <a class="shot" href="07-estado-cuenta.html" aria-label="Abrir lámina del estilo Estado de cuenta">
+          <img src="png/07-estado-cuenta.png" alt="Lámina del estilo 6, Estado de cuenta">
         </a>
         <div class="info">
-          <span class="num">Además</span>
+          <span class="num">Estilo 6</span>
+          <h3>Estado de cuenta</h3>
+          <dl>
+            <div><dt>Qué gana</dt><dd>Folio, tabla de cuotas con vencimiento y totales alineados: el registro más formal y verificable.</dd></div>
+            <div><dt>Qué cuesta</dt><dd>En miniatura se lee como un PDF y ocupa una fila por cuota; pide datos que hoy no se dibujan.</dd></div>
+          </dl>
+          <a class="open" href="07-estado-cuenta.html">Ver lámina completa</a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="08-corporativa.html" aria-label="Abrir lámina del estilo Corporativa">
+          <img src="png/08-corporativa.png" alt="Lámina del estilo 7, Corporativa">
+        </a>
+        <div class="info">
+          <span class="num">Estilo 7</span>
+          <h3>Corporativa</h3>
+          <dl>
+            <div><dt>Qué gana</dt><dd>Cifras tabulares y azul institucional: transmite solidez y coincide con el color de la app.</dd></div>
+            <div><dt>Qué cuesta</dt><dd>Se parece a una tarjeta bancaria genérica y sin número por cuota no se puede discutir una cuota puntual.</dd></div>
+          </dl>
+          <a class="open" href="08-corporativa.html">Ver lámina completa</a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="09-libro-mayor.html" aria-label="Abrir lámina del estilo Libro mayor">
+          <img src="png/09-libro-mayor.png" alt="Lámina del estilo 8, Libro mayor">
+        </a>
+        <div class="info">
+          <span class="num">Estilo 8</span>
+          <h3>Libro mayor</h3>
+          <dl>
+            <div><dt>Qué gana</dt><dd>Retícula numerada y totales cuadrados: credibilidad contable, y escala a 60 cuotas sin rediseñar.</dd></div>
+            <div><dt>Qué cuesta</dt><dd>Es el más técnico y sin color de marca no se reconoce de inmediato como Extrapagos.</dd></div>
+          </dl>
+          <a class="open" href="09-libro-mayor.html">Ver lámina completa</a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="10-editorial.html" aria-label="Abrir lámina del estilo Editorial">
+          <img src="png/10-editorial.png" alt="Lámina del estilo 9, Editorial">
+        </a>
+        <div class="info">
+          <span class="num">Estilo 9</span>
+          <h3>Editorial</h3>
+          <dl>
+            <div><dt>Qué gana</dt><dd>Jerarquía impecable, nada de adornos y un diseño que no se cansa con el uso.</dd></div>
+            <div><dt>Qué cuesta</dt><dd>Las marcas sin número no permiten reclamar una cuota concreta y tanto blanco puede leerse como inacabado.</dd></div>
+          </dl>
+          <a class="open" href="10-editorial.html">Ver lámina completa</a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="11-comprobante.html" aria-label="Abrir lámina del estilo Comprobante verificable">
+          <img src="png/11-comprobante.png" alt="Lámina del estilo 10, Comprobante verificable">
+        </a>
+        <div class="info">
+          <span class="num">Estilo 10</span>
+          <h3>Comprobante verificable</h3>
+          <dl>
+            <div><dt>Qué gana</dt><dd>Número de documento, código de verificación y sello de estado: respaldo ante terceros.</dd></div>
+            <div><dt>Qué cuesta</dt><dd>El código exige una verificación real detrás; si no, es decorado.</dd></div>
+          </dl>
+          <a class="open" href="11-comprobante.html">Ver lámina completa</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="group">
+      <div class="group-head">
+        <h2>Además</h2>
+        <p>Cómo elige el socio su estilo.</p>
+      </div>
+      <div class="cards">
+      <article class="card">
+        <a class="shot" href="06-selector.html" aria-label="Abrir lámina del estilo Dónde se elige">
+          <img src="png/06-selector.png" alt="Lámina del estilo +, Dónde se elige">
+        </a>
+        <div class="info">
+          <span class="num">Estilo +</span>
           <h3>Dónde se elige</h3>
           <dl>
-            <div><dt>Propuesta</dt><dd>Una pestaña "Cartilla" dentro de Configuración, con las cinco opciones y vista previa de la cartilla real.</dd></div>
-            <div><dt>Decisión abierta</dt><dd>Si va ahí o en un ajuste propio del socio; hoy Configuración es una pantalla de administración de agentes.</dd></div>
+            <div><dt>Qué gana</dt><dd>Una pestaña Cartilla dentro de Configuración, con las cinco opciones y vista previa de la cartilla real.</dd></div>
+            <div><dt>Qué cuesta</dt><dd>Hoy Configuración es una pantalla de administración de agentes: hay que decidir si va ahí o en un ajuste propio del socio.</dd></div>
           </dl>
           <a class="open" href="06-selector.html">Ver lámina completa</a>
         </div>
       </article>
-    </div>
+      </div>
+    </section>
 
     <footer>
-      <p>Las cinco propuestas mantienen la misma información obligatoria: monto, cuota, fechas, nombre, avance de cuotas, saldo, cuotas pagadas y cuotas atrasadas. Cambia la forma de mostrarla, no los datos.</p>
+      <p>Los diez estilos mantienen la misma información obligatoria: monto, cuota, fechas, nombre, avance de cuotas, saldo, cuotas pagadas y cuotas atrasadas. Cambia la forma de mostrarla, no los datos.</p>
       <p>Colores y tipografía salen del design system del proyecto. Las tarjetas se muestran a 2× sobre el tamaño real de 250 px que usa hoy el generador de cartillas.</p>
     </footer>
   </main>

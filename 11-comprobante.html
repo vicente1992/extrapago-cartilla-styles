@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartilla · Estilo 10 · Comprobante verificable</title>
+<style>
+  :root {
+    --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-300:#d0d5dd; --gray-400:#98a2b3;
+    --gray-500:#667085; --gray-700:#344054; --gray-900:#101828;
+    --brand-500:#465fff; --brand-700:#2a31d8; --error-600:#d92d20; --success-700:#027a48;
+    --paper:#fdfdfb;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px; width:1200px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  header { margin-bottom:28px; max-width:780px; }
+  header .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gray-700); background:#fff; border:1px solid var(--gray-300); border-radius:9999px; padding:4px 12px; margin-bottom:12px; }
+  h1 { font-size:30px; line-height:38px; margin:0 0 8px; letter-spacing:-.02em; }
+  header p { font-size:14px; line-height:21px; color:var(--gray-500); margin:0; }
+  .board { display:grid; grid-template-columns:500px 1fr; gap:40px; align-items:start; }
+
+  .cartilla { width:500px; background:var(--paper); border:1px solid var(--gray-300); box-shadow:0 12px 16px -4px rgba(16,24,40,.08), 0 4px 6px -2px rgba(16,24,40,.03); }
+
+  .band { height:5px; background:linear-gradient(90deg, var(--brand-700), var(--brand-500)); }
+  .inner { padding:22px 26px 20px; }
+
+  .head { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:14px; border-bottom:1px solid var(--gray-200); }
+  .lockup { display:flex; align-items:center; gap:9px; }
+  .mark { width:20px; height:20px; border-radius:5px; background:var(--brand-700); position:relative; }
+  .mark::after { content:""; position:absolute; inset:6px; background:var(--paper); border-radius:1.5px; }
+  .lockup .word { font-size:11px; letter-spacing:.26em; text-transform:uppercase; font-weight:600; }
+  .lockup .sub { font-size:10px; color:var(--gray-500); margin-top:2px; letter-spacing:.02em; }
+  .head .code { text-align:right; }
+  .head .code span { display:block; font-size:8px; letter-spacing:.2em; text-transform:uppercase; color:var(--gray-400); }
+  .head .code b { font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--gray-900); font-weight:600; }
+
+  .who { padding:16px 0 14px; border-bottom:1px dashed var(--gray-300); }
+  .who h2 { margin:0; font-size:18px; line-height:24px; font-weight:600; letter-spacing:-.01em; }
+  .who p { margin:3px 0 0; font-size:11px; color:var(--gray-500); font-family:var(--mono); }
+
+  .rows { display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; padding:14px 0; border-bottom:1px dashed var(--gray-300); }
+  .rows div { display:flex; justify-content:space-between; gap:10px; font-size:11px; }
+  .rows dt { color:var(--gray-500); margin:0; }
+  .rows dd { margin:0; font-family:var(--mono); color:var(--gray-900); }
+
+  .ledger-head { display:flex; justify-content:space-between; align-items:baseline; padding:14px 0 9px; }
+  .ledger-head span { font-size:8px; letter-spacing:.2em; text-transform:uppercase; color:var(--gray-400); }
+  .ledger-head b { font-size:10px; font-family:var(--mono); color:var(--gray-700); }
+
+  .cells { display:grid; grid-template-columns:repeat(10, 1fr); gap:4px; }
+  .cell { aspect-ratio:1; border:1px solid var(--gray-300); border-radius:2px; display:grid; place-items:center; font-family:var(--mono); font-size:8.5px; color:var(--gray-400); background:#fff; }
+  .cell.paid { background:var(--brand-700); border-color:var(--brand-700); color:#fff; font-weight:700; }
+  .cell.late { border-color:var(--error-600); color:var(--error-600); font-weight:700; }
+
+  .close { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-top:16px; padding-top:14px; border-top:1px solid var(--gray-300); }
+  .close .figures { display:grid; gap:5px; }
+  .close .figures div { display:flex; justify-content:space-between; gap:20px; min-width:210px; font-size:11px; }
+  .close .figures dt { color:var(--gray-500); margin:0; }
+  .close .figures dd { margin:0; font-family:var(--mono); color:var(--gray-900); }
+  .close .figures .total { border-top:1px solid var(--gray-900); padding-top:5px; margin-top:2px; }
+  .close .figures .total dt { color:var(--gray-900); font-weight:600; }
+  .close .figures .total dd { font-size:13px; font-weight:700; }
+
+  .verify { display:grid; gap:5px; justify-items:end; }
+  .verify .bars { display:flex; gap:1.5px; align-items:flex-end; height:26px; }
+  .verify .bars i { display:block; width:2px; background:var(--gray-900); }
+  .verify .text { font-family:var(--mono); font-size:8px; letter-spacing:.14em; color:var(--gray-500); }
+
+  .foot { display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:10px; border-top:1px dashed var(--gray-300); }
+  .foot p { margin:0; font-size:7.5px; line-height:11px; color:var(--gray-400); max-width:290px; }
+  .stamp { width:74px; height:74px; border-radius:9999px; border:2px solid var(--error-600); color:var(--error-600); display:grid; place-items:center; text-align:center; transform:rotate(-8deg); }
+  .stamp b { font-size:13px; line-height:14px; display:block; letter-spacing:.02em; }
+  .stamp span { font-size:6.5px; letter-spacing:.16em; text-transform:uppercase; display:block; margin-top:2px; }
+
+  .side h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 10px; }
+  .side .block { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .side ul { margin:0; padding-left:18px; font-size:14px; line-height:22px; color:var(--gray-700); }
+  .side li + li { margin-top:4px; }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--gray-500); font-family:var(--mono); }
+  .sw i { width:18px; height:18px; border-radius:4px; border:1px solid rgba(16,24,40,.1); display:block; }
+  .thumbblock { display:flex; align-items:flex-start; gap:24px; }
+  .real { width:250px; }
+  .realscale { overflow:hidden; }
+  .cap { font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .frame { width:120px; border-radius:12px; background:#e5ddd5; padding:10px; }
+</style>
+</head>
+<body>
+  <header>
+    <span class="tag">Estilo 10 de 10</span>
+    <h1>Comprobante verificable</h1>
+    <p>Una cartilla que se puede cotejar: lleva número de documento, código de verificación y sello de estado. Pensada para el socio que necesita demostrar que el documento es auténtico y no una captura cualquiera.</p>
+  </header>
+
+  <div class="board">
+    <section aria-label="Cartilla estilo comprobante verificable">
+      <div class="cartilla">
+        <div class="band"></div>
+        <div class="inner">
+          <div class="head">
+            <div>
+              <div class="lockup">
+                <span class="mark" aria-hidden="true"></span>
+                <div>
+                  <div class="word">Extrapagos</div>
+                  <div class="sub">Comprobante de cartilla</div>
+                </div>
+              </div>
+            </div>
+            <div class="code">
+              <span>Documento</span>
+              <b>CB-0169-0030</b>
+              <span style="margin-top:5px">Emitido</span>
+              <b>14/03/2026</b>
+            </div>
+          </div>
+
+          <div class="who">
+            <h2>Rosa Quispe Mamani</h2>
+            <p>Crédito CR-0169-0030 · 30 cuotas de S/ 50.00</p>
+          </div>
+
+          <dl class="rows">
+            <div><dt>Desembolso</dt><dd>12/03/2026</dd></div>
+            <div><dt>Vence</dt><dd>11/04/2026</dd></div>
+            <div><dt>Monto</dt><dd>S/ 1,500.00</dd></div>
+            <div><dt>Cuota diaria</dt><dd>S/ 50.00</dd></div>
+          </dl>
+
+          <div class="ledger-head">
+            <span>Control de cuotas</span>
+            <b>7 pagadas · 2 atrasadas</b>
+          </div>
+          <div class="cells" id="cells" data-total="30" data-paid="7" aria-label="30 cuotas, 7 pagadas, 2 atrasadas"></div>
+
+          <div class="close">
+            <dl class="figures">
+              <div><dt>Monto total</dt><dd>S/ 1,500.00</dd></div>
+              <div><dt>Pagado</dt><dd>S/ 350.00</dd></div>
+              <div><dt>Atrasado</dt><dd>S/ 100.00</dd></div>
+              <div class="total"><dt>Saldo</dt><dd>S/ 1,150.00</dd></div>
+            </dl>
+            <div class="verify">
+              <div class="bars" id="bars" aria-hidden="true"></div>
+              <div class="text">VERIF 0169 0030 7K2</div>
+            </div>
+          </div>
+
+          <div class="foot">
+            <p>Documento informativo. Verificá su vigencia con el código ante la agencia. No reemplaza el comprobante de pago.</p>
+            <div class="stamp"><div><b>2</b><span>cuotas atrasadas</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="block">
+        <h2>Qué gana</h2>
+        <ul>
+          <li>El código de verificación y el documento dan respaldo ante terceros.</li>
+          <li>El sello de estado se lee sin abrir la imagen completa.</li>
+          <li>El formato de 10 × 3 mantiene las 30 cuotas visibles y compactas.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Qué cuesta</h2>
+        <ul>
+          <li>El código exige que exista una verificación real detrás; si no, es decorado.</li>
+          <li>Tanta estructura de documento puede sentirse burocrático.</li>
+          <li>El sello compite visualmente con el saldo cuando hay atraso.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Tokens</h2>
+        <div class="swatches">
+          <span class="sw"><i style="background:#fdfdfb"></i>papel</span>
+          <span class="sw"><i style="background:#2a31d8"></i>brand-700</span>
+          <span class="sw"><i style="background:#465fff"></i>brand-500</span>
+          <span class="sw"><i style="background:#101828"></i>gray-900</span>
+          <span class="sw"><i style="background:#d92d20"></i>error-600</span>
+        </div>
+      </div>
+      <div class="block thumbblock">
+        <div class="real">
+          <div class="cap">Tamaño real · 250 px</div>
+          <div class="realscale" data-scale="0.5" style="width:250px"></div>
+        </div>
+        <div>
+          <div class="cap">Vista en WhatsApp</div>
+          <div class="frame">
+            <div class="realscale" data-scale="0.2" style="width:100px;border-radius:3px;box-shadow:0 1px 3px rgba(16,24,40,.2)"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const cells = document.getElementById('cells');
+      const total = Number(cells.dataset.total);
+      const paid = Number(cells.dataset.paid);
+      for (let index = 1; index <= total; index += 1) {
+        const cell = document.createElement('div');
+        cell.className = index <= paid ? 'cell paid' : (index <= paid + 2 ? 'cell late' : 'cell');
+        cell.textContent = String(index);
+        cells.appendChild(cell);
+      }
+
+      const bars = document.getElementById('bars');
+      const widths = [1, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2];
+      const heights = [22, 26, 18, 26, 24, 16, 22, 26, 20, 24, 18, 26, 22, 16, 26, 20, 24, 18, 26, 22, 16, 26, 24, 18, 22, 26];
+      widths.forEach(function (width, index) {
+        const bar = document.createElement('i');
+        bar.style.width = width + 'px';
+        bar.style.height = heights[index] + 'px';
+        bars.appendChild(bar);
+      });
+
+      const src = document.querySelector('.cartilla');
+      document.querySelectorAll('.realscale').forEach(function (hostEl) {
+        const scale = Number(hostEl.dataset.scale);
+        const clone = src.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
+        clone.style.transformOrigin = 'top left';
+        clone.style.transform = 'scale(' + scale + ')';
+        hostEl.appendChild(clone);
+        hostEl.style.height = clone.getBoundingClientRect().height + 'px';
+      });
+    })();
+  </script>
+</body>
+</html>

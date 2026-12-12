@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartilla · Estilo 8 · Libro mayor</title>
+<style>
+  :root {
+    --gray-100:#f2f4f7; --gray-200:#e4e7ec; --gray-300:#d0d5dd; --gray-400:#98a2b3;
+    --gray-500:#667085; --gray-600:#475467; --gray-700:#344054; --gray-900:#101828;
+    --accent:#252dae; --error-600:#d92d20; --success-700:#027a48;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px; width:1200px; background:var(--gray-100); font-family:var(--sans); color:var(--gray-900); }
+  header { margin-bottom:28px; max-width:780px; }
+  header .tag { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gray-700); background:#fff; border:1px solid var(--gray-300); border-radius:9999px; padding:4px 12px; margin-bottom:12px; }
+  h1 { font-size:30px; line-height:38px; margin:0 0 8px; letter-spacing:-.02em; }
+  header p { font-size:14px; line-height:21px; color:var(--gray-500); margin:0; }
+  .board { display:grid; grid-template-columns:500px 1fr; gap:40px; align-items:start; }
+
+  .cartilla { width:500px; background:#fff; border:1px solid var(--gray-300); border-left:4px solid var(--accent); padding:22px 24px 20px; }
+
+  .head { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:12px; border-bottom:1px solid var(--gray-300); }
+  .head .brand { font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:var(--gray-400); font-weight:600; }
+  .head .kind { font-size:12px; font-weight:600; color:var(--gray-900); letter-spacing:-.01em; }
+
+  .ident { padding:14px 0 12px; }
+  .ident h2 { font-size:20px; line-height:26px; margin:0; font-weight:600; letter-spacing:-.02em; }
+  .ident p { margin:3px 0 0; font-size:11px; color:var(--gray-500); font-family:var(--mono); }
+
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid var(--gray-200); border-bottom:1px solid var(--gray-200); }
+  .cols > div { padding:12px 0; }
+  .cols > div + div { border-left:1px solid var(--gray-200); padding-left:16px; }
+  .cols dl { margin:0; display:grid; gap:6px; }
+  .cols div > div, .cols dl { }
+  .cols dt { font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gray-400); display:inline; }
+  .cols dd { margin:0; font-size:12px; font-family:var(--mono); color:var(--gray-900); display:inline; }
+  .cols .row { display:flex; justify-content:space-between; gap:12px; border-bottom:1px dotted var(--gray-200); padding-bottom:4px; }
+  .cols .row:last-child { border-bottom:0; padding-bottom:0; }
+  .cols .row dd { font-weight:600; }
+
+  .ledger-head { display:flex; justify-content:space-between; align-items:baseline; padding:14px 0 8px; }
+  .ledger-head span { font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gray-400); }
+  .ledger-head b { font-size:9px; letter-spacing:.1em; color:var(--gray-500); font-family:var(--mono); }
+
+  .cells { display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; }
+  .cell { border:1px solid var(--gray-200); border-radius:3px; height:36px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; }
+  .cell .n { font-family:var(--mono); font-size:11px; color:var(--gray-400); }
+  .cell .t { width:11px; height:2px; border-radius:1px; background:var(--gray-200); }
+  .cell.paid { background:var(--accent); border-color:var(--accent); }
+  .cell.paid .n { color:#fff; font-weight:600; }
+  .cell.paid .t { background:rgba(255,255,255,.55); }
+  .cell.late { border-color:var(--error-600); }
+  .cell.late .n { color:var(--error-600); font-weight:600; }
+  .cell.late .t { background:var(--error-600); }
+
+  .totals { display:grid; grid-template-columns:repeat(4, 1fr); margin-top:16px; border-top:2px solid var(--gray-900); }
+  .totals div { padding:10px 0 0; }
+  .totals div + div { border-left:1px solid var(--gray-200); padding-left:14px; }
+  .totals dt { font-size:8px; letter-spacing:.16em; text-transform:uppercase; color:var(--gray-400); margin:0 0 3px; }
+  .totals dd { margin:0; font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--gray-900); }
+  .totals .late dd { color:var(--error-600); }
+
+  .note { display:flex; justify-content:space-between; gap:16px; margin-top:12px; font-size:8px; letter-spacing:.04em; color:var(--gray-400); }
+
+  .side h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-500); margin:0 0 10px; }
+  .side .block { background:#fff; border:1px solid var(--gray-200); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .side ul { margin:0; padding-left:18px; font-size:14px; line-height:22px; color:var(--gray-700); }
+  .side li + li { margin-top:4px; }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--gray-500); font-family:var(--mono); }
+  .sw i { width:18px; height:18px; border-radius:4px; border:1px solid rgba(16,24,40,.1); display:block; }
+  .thumbblock { display:flex; align-items:flex-start; gap:24px; }
+  .real { width:250px; }
+  .realscale { overflow:hidden; }
+  .cap { font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .frame { width:120px; border-radius:12px; background:#e5ddd5; padding:10px; }
+</style>
+</head>
+<body>
+  <header>
+    <span class="tag">Estilo 8 de 10</span>
+    <h1>Libro mayor</h1>
+    <p>Todo el peso en la estructura, no en el color: retícula de cuotas numerada, datos en monoespaciada y totales cerrados con una regla doble. Es la cartilla que un auditor aceptaría sin preguntar.</p>
+  </header>
+
+  <div class="board">
+    <section aria-label="Cartilla estilo libro mayor">
+      <div class="cartilla">
+        <div class="head">
+          <span class="brand">Extrapagos</span>
+          <span class="kind">Libro de cuotas</span>
+        </div>
+
+        <div class="ident">
+          <h2>Rosa Quispe Mamani</h2>
+          <p>CR-0169-0030 · desembolso 12/03/2026 · vence 11/04/2026</p>
+        </div>
+
+        <div class="cols">
+          <div>
+            <div class="row"><dt>Monto</dt><dd>S/ 1,500.00</dd></div>
+            <div class="row"><dt>Cuota</dt><dd>S/ 50.00</dd></div>
+            <div class="row"><dt>Plazo</dt><dd>30 días</dd></div>
+          </div>
+          <div>
+            <div class="row"><dt>Pagado</dt><dd>S/ 350.00</dd></div>
+            <div class="row"><dt>Atrasado</dt><dd>S/ 100.00</dd></div>
+            <div class="row"><dt>Saldo</dt><dd>S/ 1,150.00</dd></div>
+          </div>
+        </div>
+
+        <div class="ledger-head">
+          <span>Registro de cuotas</span>
+          <b>7 / 30</b>
+        </div>
+
+        <div class="cells" id="cells" data-total="30" data-paid="7" aria-label="30 cuotas, 7 pagadas, 2 atrasadas"></div>
+
+        <dl class="totals">
+          <div><dt>Total</dt><dd>S/ 1,500</dd></div>
+          <div><dt>Pagado</dt><dd>S/ 350</dd></div>
+          <div class="late"><dt>Atrasado</dt><dd>S/ 100</dd></div>
+          <div><dt>Saldo</dt><dd>S/ 1,150</dd></div>
+        </dl>
+
+        <div class="note">
+          <span>Comprobante de control interno</span>
+          <span>Actualizado 14/03/2026 09:41</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="block">
+        <h2>Qué gana</h2>
+        <ul>
+          <li>La retícula numerada y los totales cuadrados dan credibilidad contable.</li>
+          <li>El acento va solo en la barra lateral: no compite con los datos.</li>
+          <li>Escala a 60 cuotas cambiando de 6 a 8 columnas sin rediseñar.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Qué cuesta</h2>
+        <ul>
+          <li>Es el más técnico: puede intimidar a un cliente con poca lectoescritura.</li>
+          <li>Sin color de marca, a primera vista no se reconoce como Extrapagos.</li>
+          <li>La monoespaciada pide disciplina: cualquier texto largo rompe la retícula.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Tokens</h2>
+        <div class="swatches">
+          <span class="sw"><i style="background:#ffffff"></i>white</span>
+          <span class="sw"><i style="background:#252dae"></i>brand-800</span>
+          <span class="sw"><i style="background:#101828"></i>gray-900</span>
+          <span class="sw"><i style="background:#e4e7ec"></i>gray-200</span>
+          <span class="sw"><i style="background:#d92d20"></i>error-600</span>
+        </div>
+      </div>
+      <div class="block thumbblock">
+        <div class="real">
+          <div class="cap">Tamaño real · 250 px</div>
+          <div class="realscale" data-scale="0.5" style="width:250px"></div>
+        </div>
+        <div>
+          <div class="cap">Vista en WhatsApp</div>
+          <div class="frame">
+            <div class="realscale" data-scale="0.2" style="width:100px;border-radius:3px;box-shadow:0 1px 3px rgba(16,24,40,.2)"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const host = document.getElementById('cells');
+      const total = Number(host.dataset.total);
+      const paid = Number(host.dataset.paid);
+      for (let index = 1; index <= total; index += 1) {
+        const cell = document.createElement('div');
+        cell.className = index <= paid ? 'cell paid' : (index <= paid + 2 ? 'cell late' : 'cell');
+        const num = document.createElement('span');
+        num.className = 'n';
+        num.textContent = String(index).padStart(2, '0');
+        const tick = document.createElement('span');
+        tick.className = 't';
+        cell.appendChild(num);
+        cell.appendChild(tick);
+        host.appendChild(cell);
+      }
+
+      const src = document.querySelector('.cartilla');
+      document.querySelectorAll('.realscale').forEach(function (hostEl) {
+        const scale = Number(hostEl.dataset.scale);
+        const clone = src.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach(function (node) { node.removeAttribute('id'); });
+        clone.style.transformOrigin = 'top left';
+        clone.style.transform = 'scale(' + scale + ')';
+        hostEl.appendChild(clone);
+        hostEl.style.height = clone.getBoundingClientRect().height + 'px';
+      });
+    })();
+  </script>
+</body>
+</html>
